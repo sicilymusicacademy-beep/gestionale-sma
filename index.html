@@ -173,6 +173,40 @@
   .bilancio-item strong { font-size: 16px; }
 
   .cassa-summary { margin-top: 12px; padding: 12px 16px; background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-weight: 700; font-size: 12.5px; }
+  .cassa-header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .cassa-subtabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cassa-subtab { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-alt); font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; transition: all 0.15s ease; }
+  .cassa-subtab.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 2px 6px rgba(15,23,42,0.16); }
+  .cassa-kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 1024px) { .cassa-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .cassa-kpi { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; border-left: 4px solid var(--navy); }
+  .cassa-kpi small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 3px; }
+  .cassa-kpi strong { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .cassa-kpi.kpi-ent { border-left-color: var(--green); } .cassa-kpi.kpi-ent strong { color: var(--green); }
+  .cassa-kpi.kpi-usc { border-left-color: var(--red); } .cassa-kpi.kpi-usc strong { color: var(--red); }
+  .cassa-kpi.kpi-cont { border-left-color: var(--blue); } .cassa-kpi.kpi-cont strong { color: var(--blue); }
+  .cassa-kpi.kpi-tracc { border-left-color: #7c3aed; } .cassa-kpi.kpi-tracc strong { color: #7c3aed; }
+  .cassa-kpi.kpi-net { border-left-color: var(--gold); background: var(--gold-soft); }
+  .cassa-panel { display: none; }
+  .cassa-panel.active { display: block; }
+  .cassa-month-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; padding: 8px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; }
+  .cassa-month-pill { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border-strong); background: #fff; font-size: 11.5px; font-weight: 700; color: #334155; cursor: pointer; }
+  .cassa-month-pill.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .cassa-ledger-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 960px) { .cassa-ledger-grid { grid-template-columns: 1fr; } }
+  .cassa-ledger-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+  .cassa-ledger-head { padding: 10px 14px; font-weight: 800; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .cassa-ledger-head.ent { background: #ecfdf5; color: #065f46; border-bottom: 2px solid #10b981; }
+  .cassa-ledger-head.usc { background: #fef2f2; color: #991b1b; border-bottom: 2px solid #ef4444; }
+  .cassa-form-bar { display: grid; grid-template-columns: 112px 110px 1fr 155px 105px 105px auto; gap: 8px; margin-bottom: 12px; padding: 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; }
+  @media (max-width: 960px) { .cassa-form-bar { grid-template-columns: 1fr; } }
+  .cassa-filter-bar { display: grid; grid-template-columns: 150px 150px 175px 1fr auto; gap: 8px; padding: 10px 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; align-items: center; }
+  @media (max-width: 960px) { .cassa-filter-bar { grid-template-columns: 1fr; } }
+  .cassa-badge-met { padding: 2px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 700; display: inline-block; }
+  .met-contanti { background: #e0f2fe; color: #0369a1; }
+  .met-bonifico { background: #ede9fe; color: #6d28d9; }
+  .met-sumup { background: #fef3c7; color: #b45309; }
+  .met-p2p { background: #fce7f3; color: #be185d; }
 
   .filter-bar { display: grid; grid-template-columns: 170px 210px 1fr auto; gap: 10px; padding: 10px 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; align-items: center; }
   @media (max-width: 820px) { .filter-bar { grid-template-columns: 1fr; } }
@@ -192,6 +226,62 @@
   .pdf-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
   .note-pill { display: inline-block; background: var(--blue-bg); color: var(--blue); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; margin-top: 6px; }
   .drive-pill { display: inline-block; background: var(--green-bg); color: var(--green); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-left: 6px; }
+
+  /* DATABASE LEZIONI (scoped) */
+  #area-databaselezioni .dbl-toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: end;
+    background: var(--surface-alt); padding: 12px; border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 14px;
+  }
+  #area-databaselezioni .dbl-kpi-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px; margin-bottom: 14px;
+  }
+  #area-databaselezioni .dbl-kpi {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px;
+  }
+  #area-databaselezioni .dbl-kpi small { display: block; color: var(--muted); font-size: 11px; font-weight: 600; }
+  #area-databaselezioni .dbl-kpi strong { font-size: 18px; color: var(--navy); font-weight: 800; }
+  #area-databaselezioni .dbl-table-wrap {
+    overflow-x: auto; border: 1px solid var(--border-strong); border-radius: 10px; background: #fff;
+  }
+  #area-databaselezioni table.dbl-grid {
+    width: 100%; border-collapse: collapse; font-size: 12px;
+  }
+  #area-databaselezioni table.dbl-grid th,
+  #area-databaselezioni table.dbl-grid td {
+    border: 1px solid var(--border); padding: 6px 8px; white-space: nowrap;
+  }
+  #area-databaselezioni table.dbl-grid thead th {
+    background: var(--navy); color: #fff; font-weight: 700; text-align: center;
+  }
+  #area-databaselezioni table.dbl-grid thead tr.dbl-subhead th {
+    background: #1e293b; color: #e2e8f0; font-size: 11px; font-weight: 600;
+  }
+  #area-databaselezioni table.dbl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  #area-databaselezioni table.dbl-grid tbody tr:hover { background: #fef9e7; }
+  #area-databaselezioni .dbl-sticky-col {
+    position: sticky; left: 0; background: inherit; z-index: 2; font-weight: 700; color: var(--navy);
+  }
+  #area-databaselezioni thead .dbl-sticky-col { background: var(--navy); color: #fff; z-index: 3; }
+  #area-databaselezioni .dbl-cell-btn {
+    width: 100%; min-width: 58px; padding: 5px 6px; border-radius: 6px; border: 1px solid #cbd5e1;
+    font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; transition: transform 0.1s;
+  }
+  #area-databaselezioni .dbl-cell-btn:hover { transform: scale(1.04); }
+  #area-databaselezioni .dbl-st-empty { background: #fff; color: #94a3b8; }
+  #area-databaselezioni .dbl-st-S { background: #dcfce7; color: #15803d; border-color: #86efac; }
+  #area-databaselezioni .dbl-st-A { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+  #area-databaselezioni .dbl-st-R { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+  #area-databaselezioni .dbl-st-F { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  #area-databaselezioni .dbl-legend {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 11.5px; margin-bottom: 10px;
+  }
+  #area-databaselezioni .dbl-pill {
+    padding: 3px 9px; border-radius: 999px; font-weight: 700; border: 1px solid transparent;
+  }
+
 </style>
 </head>
 <body>
@@ -207,6 +297,132 @@
     </div>
     <div id="erroreLoginMsg" style="display:none;color:#b91c1c;font-size:12px;font-weight:600;margin-bottom:12px;">Password non corretta. Riprova.</div>
     <button type="button" class="btn btn-navy" style="width:100%;padding:11px;font-size:13.5px;" onclick="verificaAccessoSegreteria()">Entra nel Gestionale</button>
+  </div>
+</div>
+
+<!-- AREA DATABASE LEZIONI -->
+<div class="area" id="area-databaselezioni">
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <div>
+        <h3 style="margin:0;">DATABASE LEZIONI — Registro Settimanale Associati</h3>
+        <small style="color:var(--muted);">Conteggio a settimane solari per mese (4 o 5 lezioni in base al giorno della settimana). Clicca su ogni cella settimana per cambiare stato.</small>
+      </div>
+      <div class="inline-row" style="flex-wrap:wrap;">
+        <button class="btn btn-outline" type="button" id="btnDblSyncAssociati">Importa da Elenco Associati</button>
+        <button class="btn btn-outline" type="button" id="btnDblCaricaExcelBase">Carica Database 26-27 (49 Allievi)</button>
+        <button class="btn btn-green" type="button" id="btnDblExportExcel">Esporta Excel (.xlsx)</button>
+        <button class="btn btn-gold" type="button" id="btnDblNuovaRiga">+ Aggiungi Allievo</button>
+      </div>
+    </div>
+
+    <div class="dbl-kpi-row">
+      <div class="dbl-kpi"><small>Allievi nel Database</small><strong id="dblKpiTotale">0</strong></div>
+      <div class="dbl-kpi"><small>Settimane Nel Mese Selezionato</small><strong id="dblKpiSettimaneMese">4 / 5</strong></div>
+      <div class="dbl-kpi"><small>Lezioni Svolte (Mese)</small><strong id="dblKpiSvolteMese" style="color:var(--green);">0</strong></div>
+      <div class="dbl-kpi"><small>Assenze / Da Recuperare (Mese)</small><strong id="dblKpiAssenzeMese" style="color:#b45309;">0</strong></div>
+    </div>
+
+    <div class="dbl-toolbar">
+      <div class="form-group" style="min-width:170px;">
+        <label>Anno Accademico</label>
+        <select id="dblFiltroAA"></select>
+      </div>
+      <div class="form-group" style="min-width:180px;">
+        <label>Mese di Riferimento</label>
+        <select id="dblFiltroMese">
+          <option value="2026-09">Settembre 2026</option>
+          <option value="2026-10">Ottobre 2026</option>
+          <option value="2026-11">Novembre 2026</option>
+          <option value="2026-12" selected>Dicembre 2026</option>
+          <option value="2027-01">Gennaio 2027</option>
+          <option value="2027-02">Febbraio 2027</option>
+          <option value="2027-03">Marzo 2027</option>
+          <option value="2027-04">Aprile 2027</option>
+          <option value="2027-05">Maggio 2027</option>
+          <option value="2027-06">Giugno 2027</option>
+          <option value="ALL">Tutto l'Anno (Set - Giu)</option>
+        </select>
+      </div>
+      <div class="form-group" style="min-width:140px;">
+        <label>Sede</label>
+        <select id="dblFiltroSede">
+          <option value="ALL">Tutte le Sedi</option>
+          <option value="Misilmeri">Misilmeri</option>
+          <option value="Monreale">Monreale</option>
+        </select>
+      </div>
+      <div class="form-group" style="min-width:140px;">
+        <label>Giorno Fisso</label>
+        <select id="dblFiltroGiorno">
+          <option value="ALL">Tutti i Giorni</option>
+          <option value="Lunedì">Lunedì</option>
+          <option value="Martedì">Martedì</option>
+          <option value="Mercoledì">Mercoledì</option>
+          <option value="Giovedì">Giovedì</option>
+          <option value="Venerdì">Venerdì</option>
+          <option value="Sabato">Sabato</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex:1; min-width:200px;">
+        <label>Cerca Allievo / Materia</label>
+        <input type="text" id="dblSearchInput" placeholder="Nome, cognome o strumento..." />
+      </div>
+    </div>
+
+    <div class="dbl-legend">
+      <strong>Legenda stati (click sulla cella per alternare):</strong>
+      <span class="dbl-pill dbl-st-empty">— Vuoto</span>
+      <span class="dbl-pill dbl-st-S">S = Svolta</span>
+      <span class="dbl-pill dbl-st-A">A = Assenza</span>
+      <span class="dbl-pill dbl-st-R">R = Recupero / Recuperata</span>
+      <span class="dbl-pill dbl-st-F">F = Festività / Chiusura</span>
+    </div>
+
+    <!-- Form rapido aggiunta / modifica riga -->
+    <div id="dblFormBox" style="display:none; background:#fef9e7; border:1px solid var(--gold); border-radius:10px; padding:12px; margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="color:var(--navy); font-size:13px;" id="dblFormTitolo">Nuovo Allievo nel Database Lezioni</strong>
+        <button class="btn btn-outline btn-sm" type="button" id="btnDblChiudiForm">Chiudi</button>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap:8px; align-items:end;">
+        <div class="form-group"><label>Nome e Cognome</label><input type="text" id="dblInpNome" placeholder="Es. Mario Rossi" /></div>
+        <div class="form-group"><label>Sede</label>
+          <select id="dblInpSede">
+            <option value="Misilmeri">Misilmeri</option>
+            <option value="Monreale">Monreale</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Materie</label><input type="text" id="dblInpMaterie" placeholder="Es. Pianoforte + Solfeggio" /></div>
+        <div class="form-group"><label>Giorno Fisso</label>
+          <select id="dblInpGiorno">
+            <option value="Lunedì">Lunedì</option>
+            <option value="Martedì">Martedì</option>
+            <option value="Mercoledì">Mercoledì</option>
+            <option value="Giovedì">Giovedì</option>
+            <option value="Venerdì">Venerdì</option>
+            <option value="Sabato">Sabato</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Data Inizio</label><input type="text" id="dblInpInizio" placeholder="GG/MM/AAAA" /></div>
+        <div class="form-group"><label>Data Iscrizione</label><input type="text" id="dblInpIscrizione" placeholder="GG/MM/AAAA" /></div>
+        <div class="form-group"><label>Quota Mensile (€)</label><input type="number" step="0.01" id="dblInpMensile" value="120.00" /></div>
+        <div class="form-group"><label>Mese Prova</label>
+          <select id="dblInpProva">
+            <option value="no">No (Ordinario)</option>
+            <option value="si">Sì (Mese Prova)</option>
+          </select>
+        </div>
+        <button class="btn btn-navy" type="button" id="btnDblSalvaRiga">Salva nel Database</button>
+      </div>
+    </div>
+
+    <div class="dbl-table-wrap">
+      <table class="dbl-grid" id="dblMainTable">
+        <thead id="dblThead"></thead>
+        <tbody id="dblTbody"></tbody>
+      </table>
+    </div>
   </div>
 </div>
 
@@ -330,6 +546,7 @@
   <button class="main-tab" type="button" data-area="docenti">Area Docenti</button>
   <button class="main-tab" type="button" data-area="cassa">Cassa (Entrate / Uscite)</button>
   <button class="main-tab" type="button" data-area="documenti">Documenti e modulistica</button>
+  <button class="main-tab" type="button" data-area="databaselezioni">DATABASE LEZIONI</button>
 </div>
 
 <!-- AREA ASSOCIATI -->
@@ -830,35 +1047,165 @@ Una volta effettuato il pagamento, la preghiamo di inviarci gentile conferma all
 <!-- CASSA -->
 <div class="area" id="area-cassa">
   <div class="card">
-    <h3>Registro Giornaliero di Cassa</h3>
-    <div class="filter-bar">
-      <select id="filtroCassaSede"><option value="Tutte">Tutte le Sedi</option><option value="Misilmeri">Misilmeri</option><option value="Monreale">Monreale</option></select>
-      <select id="filtroCassaMet"><option value="Tutti">Tutti i Metodi</option><option value="Contanti">Solo Contanti</option><option value="Tracciabili">Solo Tracciabili</option></select>
-      <input type="text" id="filtroCassaTesto" placeholder="Filtra per descrizione..." />
+    <div class="cassa-header-bar">
+      <div>
+        <h3 style="margin:0;">Contabilità &amp; Registro di Cassa — Sicily Music Academy APS</h3>
+        <small style="color:var(--muted); font-size:12px;">Gestione unificata Incassi e Spese Mensili, Fondocassa Annuale e Prima Nota Contabile</small>
+      </div>
+      <div class="inline-row">
+        <button class="btn btn-outline" type="button" id="btnImportExcelCassa">Importa Excel (.xlsx)</button>
+        <input type="file" id="inpImportExcelCassa" accept=".xlsx,.xls" style="display:none;" />
+        <button class="btn btn-green" type="button" id="btnExportExcelCassa">Esporta Excel Completo (.xlsx)</button>
+      </div>
+    </div>
+
+    <div class="cassa-subtabs" style="margin-bottom:14px;">
+      <button class="cassa-subtab active" type="button" data-cassa-view="incassi_spese">Incassi e Spese Mensili</button>
+      <button class="cassa-subtab" type="button" data-cassa-view="fondocassa">Fondocassa 2026/2027</button>
+      <button class="cassa-subtab" type="button" data-cassa-view="primanota">Prima Nota Cronologica (Dettaglio)</button>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="cassa-kpi-grid">
+      <div class="cassa-kpi kpi-ent">
+        <small id="kpiEntrateTitle">Totale Entrate</small>
+        <strong id="totEntrateLbl">€ 0,00</strong>
+      </div>
+      <div class="cassa-kpi kpi-usc">
+        <small id="kpiUsciteTitle">Totale Uscite</small>
+        <strong id="totUsciteLbl">€ 0,00</strong>
+      </div>
+      <div class="cassa-kpi kpi-cont">
+        <small>Saldo Contanti</small>
+        <strong id="saldoContantiLbl">€ 0,00</strong>
+      </div>
+      <div class="cassa-kpi kpi-tracc">
+        <small>Saldo Tracciabili (Bonifico/SumUp/P2P)</small>
+        <strong id="saldoTraccLbl">€ 0,00</strong>
+      </div>
+      <div class="cassa-kpi kpi-net">
+        <small id="kpiNettoTitle">Saldo Netto Periodo</small>
+        <strong id="saldoNettoLbl">€ 0,00</strong>
+      </div>
+    </div>
+
+    <!-- BARRA FILTRI -->
+    <div class="cassa-filter-bar">
+      <select id="filtroCassaRegistro">
+        <option value="Tutti">Tutti i Registri</option>
+        <option value="Incassi e Spese">Solo Incassi e Spese</option>
+        <option value="Fondocassa">Solo Fondocassa</option>
+      </select>
+      <select id="filtroCassaSede">
+        <option value="Tutte">Tutte le Sedi</option>
+        <option value="Misilmeri">Misilmeri</option>
+        <option value="Monreale">Monreale</option>
+      </select>
+      <select id="filtroCassaMet">
+        <option value="Tutti">Tutti i Metodi</option>
+        <option value="Contanti">Solo Contanti</option>
+        <option value="Tracciabili">Solo Tracciabili</option>
+        <option value="Bonifico Bancario">Bonifico Bancario</option>
+        <option value="SumUp / POS">SumUp / POS</option>
+        <option value="P2P (Postepay)">P2P (Postepay)</option>
+      </select>
+      <input type="text" id="filtroCassaTesto" placeholder="Cerca nominativo, causale, spesa..." />
       <button class="btn btn-outline" type="button" id="btnResetFiltriCassa">Reset Filtri</button>
     </div>
-    <div style="display:grid; grid-template-columns: 105px 115px 1fr 150px 100px 100px auto; gap:8px; margin-bottom:10px;">
-      <input type="text" id="cassaData" value="28/11/2026" />
+
+    <!-- SELETTORE MESI / PERIODI -->
+    <div class="cassa-month-pills" id="cassaMonthPills"></div>
+
+    <!-- FORM RAPIDO NUOVO MOVIMENTO -->
+    <div class="cassa-form-bar">
+      <input type="text" id="cassaData" placeholder="GG/MM/AAAA" />
       <select id="cassaSede"><option>Misilmeri</option><option>Monreale</option></select>
-      <input type="text" id="cassaDesc" placeholder="Descrizione entrata o uscita..." />
-      <select id="cassaMet"><option>Contanti</option><option>P2P (Postepay)</option><option>Bonifico Bancario</option></select>
+      <input type="text" id="cassaDesc" placeholder="Nominativo allievo o descrizione spesa..." />
+      <select id="cassaMet">
+        <option value="Contanti">Contanti</option>
+        <option value="Bonifico Bancario">Bonifico Bancario</option>
+        <option value="SumUp / POS">SumUp / POS</option>
+        <option value="P2P (Postepay)">P2P (Postepay)</option>
+      </select>
       <input type="number" step="0.01" id="cassaEnt" placeholder="Entrata +€" />
       <input type="number" step="0.01" id="cassaUsc" placeholder="Uscita -€" />
-      <button class="btn btn-navy" type="button" id="btnAddCassa">+ Aggiungi</button>
+      <div class="inline-row">
+        <select id="cassaRegistroDest" title="Registro di destinazione" style="width:auto;">
+          <option value="Incassi e Spese">Incassi/Spese</option>
+          <option value="Fondocassa">Fondocassa</option>
+        </select>
+        <button class="btn btn-navy" type="button" id="btnAddCassa">+ Registra</button>
+      </div>
     </div>
-    <table>
-      <thead>
-        <tr><th>Riga</th><th>Data</th><th>Sede</th><th>Descrizione</th><th>Metodo</th><th class="right">Entrate</th><th class="right">Uscite</th><th class="right">Saldo</th><th class="center">Azioni</th></tr>
-      </thead>
-      <tbody id="tbodyCassa"></tbody>
-    </table>
-    <div class="cassa-summary">
-      <span style="color:var(--green);" id="totEntrateLbl">Totale Entrate: € 0,00</span>
-      <span style="color:var(--red);" id="totUsciteLbl">Totale Uscite: € 0,00</span>
-      <span style="color:#0369a1;" id="saldoContantiLbl">Saldo Contanti: € 0,00</span>
-      <span style="color:#7c3aed;" id="saldoTraccLbl">Saldo Tracciabili: € 0,00</span>
-      <span style="color:var(--navy);" id="saldoNettoLbl">Saldo Netto: € 0,00</span>
-      <button class="btn btn-green" type="button" id="btnExportExcelCassa">Esporta in Excel (.xlsx)</button>
+
+    <!-- VISTA 1 & 2: PROSPETTO DOPPIA COLONNA (ENTRATE / USCITE) STILE FOGLI CONTABILI -->
+    <div class="cassa-panel active" id="cassa-panel-ledger">
+      <div class="cassa-ledger-grid">
+        <div class="cassa-ledger-box">
+          <div class="cassa-ledger-head ent">
+            <span id="ledgerEntTitle">ENTRATE / INCASSI</span>
+            <strong id="ledgerEntTot">€ 0,00</strong>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:82px;">Data</th>
+                  <th>Nominativo / Causale</th>
+                  <th style="width:95px;">Metodo</th>
+                  <th class="right" style="width:88px;">Importo</th>
+                  <th class="center" style="width:74px;">Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyCassaEntrate"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="cassa-ledger-box">
+          <div class="cassa-ledger-head usc">
+            <span id="ledgerUscTitle">USCITE / SPESE</span>
+            <strong id="ledgerUscTot">€ 0,00</strong>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:82px;">Data</th>
+                  <th>Descrizione Spesa / Rimborso</th>
+                  <th style="width:95px;">Metodo</th>
+                  <th class="right" style="width:88px;">Importo</th>
+                  <th class="center" style="width:74px;">Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyCassaUscite"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISTA 3: PRIMA NOTA CRONOLOGICA UNICA CON SALDO PROGRESSIVO -->
+    <div class="cassa-panel" id="cassa-panel-primanota">
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">#</th>
+              <th style="width:88px;">Data</th>
+              <th style="width:95px;">Registro</th>
+              <th style="width:90px;">Sede</th>
+              <th>Descrizione</th>
+              <th style="width:125px;">Metodo</th>
+              <th class="right" style="width:95px;">Entrate</th>
+              <th class="right" style="width:95px;">Uscite</th>
+              <th class="right" style="width:105px;">Saldo Prog.</th>
+              <th class="center" style="width:125px;">Azioni</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyCassa"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 </div>
@@ -901,6 +1248,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var docenti = [];
   var movimentiCassa = [];
   var documentiModulistica = [];
+  var databaseLezioni = [];
 
   var editingCassaIdx = null;
   var progGen = 1;
@@ -991,7 +1339,7 @@ document.addEventListener("DOMContentLoaded", function () {
         anniAccademici: anniAccademici, cartelleAperte: cartelleAperte,
         sottocartelleRitiratiAperte: sottocartelleRitiratiAperte,
         associati: statoPulitoAssoc, nuoviContatti: nuoviContatti, docenti: docenti,
-        movimentiCassa: movimentiCassa, documentiModulistica: documentiModulistica,
+        movimentiCassa: movimentiCassa, documentiModulistica: documentiModulistica, databaseLezioni: databaseLezioni,
         progGen: progGen, seqContratto: seqContratto,
         selectedAssocIdx: selectedAssocIdx, selectedDocIdx: selectedDocIdx
       }));
@@ -1011,6 +1359,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (Array.isArray(s.docenti)) docenti = s.docenti;
       if (Array.isArray(s.movimentiCassa)) movimentiCassa = s.movimentiCassa;
       if (Array.isArray(s.documentiModulistica)) documentiModulistica = s.documentiModulistica;
+      if (Array.isArray(s.databaseLezioni)) databaseLezioni = s.databaseLezioni;
       if (typeof s.progGen === "number") progGen = s.progGen;
       if (typeof s.seqContratto === "number") seqContratto = s.seqContratto;
       if (typeof s.selectedAssocIdx === "number" && s.selectedAssocIdx < associati.length) selectedAssocIdx = s.selectedAssocIdx;
@@ -1042,6 +1391,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (Array.isArray(remote.docenti)) { docenti = remote.docenti; if (selectedDocIdx >= docenti.length) selectedDocIdx = 0; }
         if (Array.isArray(remote.movimentiCassa)) movimentiCassa = remote.movimentiCassa;
         if (Array.isArray(remote.documentiModulistica)) documentiModulistica = remote.documentiModulistica;
+        if (Array.isArray(remote.databaseLezioni)) databaseLezioni = remote.databaseLezioni;
         if (typeof remote.progGen === "number") progGen = remote.progGen;
         if (typeof remote.seqContratto === "number") seqContratto = remote.seqContratto;
         salvaStatoLocale();
@@ -1069,7 +1419,7 @@ document.addEventListener("DOMContentLoaded", function () {
           anniAccademici: anniAccademici, cartelleAperte: cartelleAperte,
           sottocartelleRitiratiAperte: sottocartelleRitiratiAperte,
           associati: associati, nuoviContatti: nuoviContatti, docenti: docenti,
-          movimentiCassa: movimentiCassa, documentiModulistica: documentiModulistica,
+          movimentiCassa: movimentiCassa, documentiModulistica: documentiModulistica, databaseLezioni: databaseLezioni,
           progGen: progGen, seqContratto: seqContratto
         })
       });
@@ -1546,7 +1896,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var assoc = document.getElementById("inpAssociato").value;
     var imp = parseFloat(document.getElementById("provaQuota").value) || 0;
     var numRic = progGen + "/P";
-    movimentiCassa.push({ data: "28/11/2026", sede: document.getElementById("inpSede").value, desc: "Ric. Ass. Prova " + numRic + " - " + assoc + " (#" + numIscr + ")", met: "Contanti", ent: imp, usc: 0 });
+    movimentiCassa.push({ data: getOggiStr(), sede: document.getElementById("inpSede").value, desc: "Ric. Ass. Prova " + numRic + " - " + assoc + " (#" + numIscr + ")", met: "Contanti", ent: imp, usc: 0, registro: "Incassi e Spese", periodo: inferisciPeriodoDaData(getOggiStr()) });
     progGen++; renderCassa(); programmaSyncAutomatico("ricevuta_prova");
     generaEScaricaPdfRicevutaAssociativa({
       numero: numRic, data: "28/11/2026", numIscr: numIscr, sede: document.getElementById("inpSede").value,
@@ -1993,13 +2343,17 @@ document.addEventListener("DOMContentLoaded", function () {
     var voce = inpRicVoce.value || rettaMese;
     var numRic = progGen + "/1";
 
+    var oggiRic = getOggiStr();
+    var isIscrAnnuale = voce.toLowerCase().indexOf("iscrizione") !== -1;
     movimentiCassa.push({
-      data: "28/11/2026",
+      data: oggiRic,
       sede: document.getElementById("inpSede").value,
       desc: "Ric. Ass. " + numRic + " (" + rettaMese + ") - " + assoc + " (#" + numIscr + ")",
       met: met,
       ent: imp,
-      usc: 0
+      usc: 0,
+      registro: isIscrAnnuale ? "Fondocassa" : "Incassi e Spese",
+      periodo: inferisciPeriodoDaData(oggiRic)
     });
     progGen++;
     document.getElementById("ricCodice").value = progGen + "/1 del 28/11/2026";
@@ -2215,77 +2569,498 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("btnCreaRiepilogoMensilePdf").addEventListener("click", generaEScaricaPdfRiepilogoDocente);
   document.getElementById("btnLiquidaDoc").addEventListener("click", function () {
     var c = calcolaDocente(), nome = document.getElementById("docNome").value || "Docente";
-    movimentiCassa.push({ data: "28/11/2026", sede: "Misilmeri", desc: "Liquidazione " + nome + " (" + c.ore + "h)", met: document.getElementById("docMetodoCompenso").value, ent: 0, usc: c.tot });
+    movimentiCassa.push({ data: getOggiStr(), sede: document.getElementById("docSede").value || "Misilmeri", desc: "Liquidazione " + nome + " (" + c.ore + "h)", met: document.getElementById("docMetodoCompenso").value, ent: 0, usc: c.tot, registro: "Incassi e Spese", periodo: inferisciPeriodoDaData(getOggiStr()) });
     document.getElementById("tbodyStoricoDoc").innerHTML += "<tr><td>28/11/2026</td><td>Liquidazione (" + c.ore + "h)</td><td>" + document.getElementById("docMetodoCompenso").value + "</td><td class='right'><strong>€ " + fmtEuro(c.tot) + "</strong></td></tr>";
     renderCassa(); programmaSyncAutomatico("liquidazione_docente"); showMessage("Uscita registrata in Cassa.");
   });
 
+  var cassaActiveView = "incassi_spese";
+  var cassaSelectedPeriod = "TUTTI";
+
+  function getOggiStr() {
+    var d = new Date();
+    return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+  }
+  var inpCassaDataInit = document.getElementById("cassaData");
+  if (inpCassaDataInit) inpCassaDataInit.value = getOggiStr();
+
+  function inferisciMetodoDaTesto(desc) {
+    var u = String(desc || "").toUpperCase();
+    if (u.indexOf("BONIFICO") !== -1 || u.indexOf("GIROCONTO") !== -1) return "Bonifico Bancario";
+    if (u.indexOf("SUMUP") !== -1 || u.indexOf("SUMP") !== -1 || u.indexOf("POS") !== -1) return "SumUp / POS";
+    if (u.indexOf("P2P") !== -1 || u.indexOf("POSTEPAY") !== -1) return "P2P (Postepay)";
+    return "Contanti";
+  }
+
+  function inferisciPeriodoDaData(dataStr) {
+    var nomiMesi = ["GENNAIO", "FEBBRAIO", "MARZO", "APRILE", "MAGGIO", "GIUGNO", "LUGLIO", "AGOSTO", "SETTEMBRE", "OTTOBRE", "NOVEMBRE", "DICEMBRE"];
+    var m = String(dataStr || "").trim().match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+    if (!m) return "SENZA DATA";
+    var meseIdx = parseInt(m[2], 10) - 1;
+    var anno = m[3];
+    if (meseIdx >= 0 && meseIdx < 12) return nomiMesi[meseIdx] + " " + anno;
+    return "SENZA DATA";
+  }
+
+  function ordineCronologicoPeriodo(p) {
+    var nomiMesi = ["GENNAIO", "FEBBRAIO", "MARZO", "APRILE", "MAGGIO", "GIUGNO", "LUGLIO", "AGOSTO", "SETTEMBRE", "OTTOBRE", "NOVEMBRE", "DICEMBRE"];
+    var parti = String(p || "").split(" ");
+    if (parti.length === 2) {
+      var mi = nomiMesi.indexOf(parti[0]);
+      var yr = parseInt(parti[1], 10) || 0;
+      if (mi !== -1 && yr > 0) return yr * 100 + mi;
+    }
+    return 999999;
+  }
+
+  function parseDateTimestamp(dataStr) {
+    var m = String(dataStr || "").trim().match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+    if (!m) return 0;
+    return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10)).getTime();
+  }
+
+  function normalizzaMovimentoCassa(m) {
+    if (!m) return;
+    if (!m.registro) m.registro = "Incassi e Spese";
+    if (!m.periodo) m.periodo = inferisciPeriodoDaData(m.data);
+    if (!m.met) m.met = inferisciMetodoDaTesto(m.desc);
+    m.ent = parseFloat(m.ent) || 0;
+    m.usc = parseFloat(m.usc) || 0;
+  }
+
+  function badgeMetodoHtml(met) {
+    if (met === "Bonifico Bancario") return "<span class='cassa-badge-met met-bonifico'>Bonifico</span>";
+    if (met === "SumUp / POS") return "<span class='cassa-badge-met met-sumup'>SumUp</span>";
+    if (met === "P2P (Postepay)") return "<span class='cassa-badge-met met-p2p'>P2P</span>";
+    return "<span class='cassa-badge-met met-contanti'>Contanti</span>";
+  }
+
+  function renderPillsPeriodiCassa() {
+    var box = document.getElementById("cassaMonthPills");
+    if (!box) return;
+    movimentiCassa.forEach(normalizzaMovimentoCassa);
+
+    var fReg = document.getElementById("filtroCassaRegistro").value;
+    var setPeriodi = {};
+    movimentiCassa.forEach(function (m) {
+      if (fReg !== "Tutti" && m.registro !== fReg) return;
+      var p = m.periodo || inferisciPeriodoDaData(m.data);
+      setPeriodi[p] = true;
+    });
+
+    var listaPeriodi = Object.keys(setPeriodi).sort(function (a, b) {
+      return ordineCronologicoPeriodo(a) - ordineCronologicoPeriodo(b);
+    });
+
+    if (cassaSelectedPeriod !== "TUTTI" && !setPeriodi[cassaSelectedPeriod]) {
+      cassaSelectedPeriod = "TUTTI";
+    }
+
+    box.innerHTML = "";
+    var btnAll = document.createElement("button");
+    btnAll.type = "button";
+    btnAll.className = "cassa-month-pill" + (cassaSelectedPeriod === "TUTTI" ? " active" : "");
+    btnAll.textContent = "Tutti i Periodi (" + movimentiCassa.filter(function (m) { return fReg === "Tutti" || m.registro === fReg; }).length + ")";
+    btnAll.addEventListener("click", function () {
+      cassaSelectedPeriod = "TUTTI";
+      renderCassa();
+    });
+    box.appendChild(btnAll);
+
+    listaPeriodi.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cassa-month-pill" + (cassaSelectedPeriod === p ? " active" : "");
+      b.textContent = p;
+      b.addEventListener("click", function () {
+        cassaSelectedPeriod = p;
+        renderCassa();
+      });
+      box.appendChild(b);
+    });
+  }
+
   function getMovimentiFiltrati() {
-    var fS = document.getElementById("filtroCassaSede").value, fM = document.getElementById("filtroCassaMet").value, fT = (document.getElementById("filtroCassaTesto").value || "").toLowerCase();
+    movimentiCassa.forEach(normalizzaMovimentoCassa);
+    var fReg = document.getElementById("filtroCassaRegistro").value;
+    var fS = document.getElementById("filtroCassaSede").value;
+    var fM = document.getElementById("filtroCassaMet").value;
+    var fT = (document.getElementById("filtroCassaTesto").value || "").toLowerCase().trim();
+
     return movimentiCassa.map(function (m, i) { return { m: m, realIdx: i }; }).filter(function (it) {
+      if (fReg !== "Tutti" && it.m.registro !== fReg) return false;
+      if (cassaSelectedPeriod !== "TUTTI" && (it.m.periodo || inferisciPeriodoDaData(it.m.data)) !== cassaSelectedPeriod) return false;
       if (fS !== "Tutte" && it.m.sede !== fS) return false;
       if (fM === "Contanti" && it.m.met !== "Contanti") return false;
       if (fM === "Tracciabili" && it.m.met === "Contanti") return false;
+      if (fM !== "Tutti" && fM !== "Contanti" && fM !== "Tracciabili" && it.m.met !== fM) return false;
       if (fT && it.m.desc.toLowerCase().indexOf(fT) === -1) return false;
       return true;
+    }).sort(function (a, b) {
+      var ta = parseDateTimestamp(a.m.data);
+      var tb = parseDateTimestamp(b.m.data);
+      if (ta !== tb) return ta - tb;
+      return a.realIdx - b.realIdx;
+    });
+  }
+
+  function bindAzioniRigaCassa(container) {
+    if (!container) return;
+    container.querySelectorAll(".btn-ed-c").forEach(function (b) {
+      b.addEventListener("click", function () {
+        editingCassaIdx = parseInt(this.getAttribute("data-i"), 10);
+        renderCassa();
+      });
+    });
+    container.querySelectorAll(".btn-ok-c").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = parseInt(this.getAttribute("data-i"), 10);
+        var nuovaData = document.getElementById("edD_" + i).value.trim();
+        var oldRec = movimentiCassa[i] || {};
+        movimentiCassa[i] = {
+          data: nuovaData,
+          sede: document.getElementById("edS_" + i).value,
+          desc: document.getElementById("edDesc_" + i).value.trim(),
+          met: document.getElementById("edM_" + i).value,
+          ent: parseFloat(document.getElementById("edE_" + i).value) || 0,
+          usc: parseFloat(document.getElementById("edU_" + i).value) || 0,
+          registro: oldRec.registro || "Incassi e Spese",
+          periodo: inferisciPeriodoDaData(nuovaData)
+        };
+        editingCassaIdx = null;
+        renderCassa();
+        programmaSyncAutomatico("modifica_cassa");
+      });
+    });
+    container.querySelectorAll(".btn-del-c").forEach(function (b) {
+      b.addEventListener("click", function () {
+        movimentiCassa.splice(parseInt(this.getAttribute("data-i"), 10), 1);
+        editingCassaIdx = null;
+        renderCassa();
+        programmaSyncAutomatico("elimina_cassa");
+      });
     });
   }
 
   function renderCassa() {
-    var tbody = document.getElementById("tbodyCassa"); tbody.innerHTML = "";
+    renderPillsPeriodiCassa();
+    var filtrati = getMovimentiFiltrati();
+
+    var tbodyPN = document.getElementById("tbodyCassa");
+    var tbodyEnt = document.getElementById("tbodyCassaEntrate");
+    var tbodyUsc = document.getElementById("tbodyCassaUscite");
+    if (tbodyPN) tbodyPN.innerHTML = "";
+    if (tbodyEnt) tbodyEnt.innerHTML = "";
+    if (tbodyUsc) tbodyUsc.innerHTML = "";
+
     var totE = 0, totU = 0, saldo = 0, sC = 0, sT = 0;
-    getMovimentiFiltrati().forEach(function (it, idx) {
+    var countEnt = 0, countUsc = 0;
+
+    filtrati.forEach(function (it, idx) {
       var m = it.m, rIdx = it.realIdx;
-      totE += m.ent; totU += m.usc; var diff = m.ent - m.usc; saldo += diff;
+      totE += m.ent;
+      totU += m.usc;
+      var diff = m.ent - m.usc;
+      saldo += diff;
       if (m.met === "Contanti") sC += diff; else sT += diff;
-      if (editingCassaIdx === rIdx) {
-        tbody.innerHTML += "<tr><td>" + (idx + 1) + "</td><td><input id='edD_" + rIdx + "' value='" + m.data + "'/></td><td><select id='edS_" + rIdx + "'><option" + (m.sede === "Misilmeri" ? " selected" : "") + ">Misilmeri</option><option" + (m.sede === "Monreale" ? " selected" : "") + ">Monreale</option></select></td><td><input id='edDesc_" + rIdx + "' value='" + m.desc.replace(/'/g, "&#39;") + "'/></td><td><select id='edM_" + rIdx + "'><option" + (m.met === "Contanti" ? " selected" : "") + ">Contanti</option><option" + (m.met === "P2P (Postepay)" ? " selected" : "") + ">P2P (Postepay)</option><option" + (m.met === "Bonifico Bancario" ? " selected" : "") + ">Bonifico Bancario</option></select></td><td><input type='number' step='0.01' id='edE_" + rIdx + "' value='" + m.ent.toFixed(2) + "'/></td><td><input type='number' step='0.01' id='edU_" + rIdx + "' value='" + m.usc.toFixed(2) + "'/></td><td class='right'><strong>€ " + fmtEuro(saldo) + "</strong></td><td class='center'><button class='btn btn-green btn-sm btn-ok-c' type='button' data-i='" + rIdx + "'>Salva</button></td></tr>";
-      } else {
-        tbody.innerHTML += "<tr><td>" + (idx + 1) + "</td><td>" + m.data + "</td><td>" + m.sede + "</td><td>" + m.desc + "</td><td>" + m.met + "</td><td class='right' style='color:var(--green);'>" + (m.ent > 0 ? "€ " + fmtEuro(m.ent) : "-") + "</td><td class='right' style='color:var(--red);'>" + (m.usc > 0 ? "€ " + fmtEuro(m.usc) : "-") + "</td><td class='right'><strong>€ " + fmtEuro(saldo) + "</strong></td><td class='center'><button class='btn btn-outline btn-sm btn-ed-c' type='button' data-i='" + rIdx + "'>Modifica</button> <button class='btn btn-red btn-sm btn-del-c' type='button' data-i='" + rIdx + "'>Elimina</button></td></tr>";
+
+      // Tabella Prima Nota Cronologica
+      if (tbodyPN) {
+        if (editingCassaIdx === rIdx) {
+          tbodyPN.innerHTML += "<tr><td>" + (idx + 1) + "</td><td><input id='edD_" + rIdx + "' value='" + m.data + "'/></td><td><span class='badge badge-info'>" + (m.registro === "Fondocassa" ? "Fondocassa" : "Incassi/Spese") + "</span></td><td><select id='edS_" + rIdx + "'><option" + (m.sede === "Misilmeri" ? " selected" : "") + ">Misilmeri</option><option" + (m.sede === "Monreale" ? " selected" : "") + ">Monreale</option></select></td><td><input id='edDesc_" + rIdx + "' value='" + m.desc.replace(/'/g, "&#39;") + "'/></td><td><select id='edM_" + rIdx + "'><option" + (m.met === "Contanti" ? " selected" : "") + ">Contanti</option><option" + (m.met === "Bonifico Bancario" ? " selected" : "") + ">Bonifico Bancario</option><option" + (m.met === "SumUp / POS" ? " selected" : "") + ">SumUp / POS</option><option" + (m.met === "P2P (Postepay)" ? " selected" : "") + ">P2P (Postepay)</option></select></td><td><input type='number' step='0.01' id='edE_" + rIdx + "' value='" + m.ent.toFixed(2) + "'/></td><td><input type='number' step='0.01' id='edU_" + rIdx + "' value='" + m.usc.toFixed(2) + "'/></td><td class='right'><strong>€ " + fmtEuro(saldo) + "</strong></td><td class='center'><button class='btn btn-green btn-sm btn-ok-c' type='button' data-i='" + rIdx + "'>Salva</button></td></tr>";
+        } else {
+          tbodyPN.innerHTML += "<tr><td>" + (idx + 1) + "</td><td>" + (m.data || "-") + "</td><td><span class='badge " + (m.registro === "Fondocassa" ? "badge-warn" : "badge-info") + "'>" + (m.registro === "Fondocassa" ? "Fondocassa" : "Incassi/Spese") + "</span></td><td>" + m.sede + "</td><td>" + m.desc + "</td><td>" + badgeMetodoHtml(m.met) + "</td><td class='right' style='color:var(--green); font-weight:600;'>" + (m.ent > 0 ? "€ " + fmtEuro(m.ent) : "-") + "</td><td class='right' style='color:var(--red); font-weight:600;'>" + (m.usc > 0 ? "€ " + fmtEuro(m.usc) : "-") + "</td><td class='right'><strong>€ " + fmtEuro(saldo) + "</strong></td><td class='center'><button class='btn btn-outline btn-sm btn-ed-c' type='button' data-i='" + rIdx + "'>Modifica</button> <button class='btn btn-red btn-sm btn-del-c' type='button' data-i='" + rIdx + "'>Elimina</button></td></tr>";
+        }
+      }
+
+      // Tabella Doppia Colonna: Entrate
+      if (tbodyEnt && m.ent > 0) {
+        countEnt++;
+        tbodyEnt.innerHTML += "<tr><td>" + (m.data || "-") + "</td><td><strong>" + m.desc + "</strong><br/><span style='font-size:10.5px; color:var(--muted);'>" + m.sede + (m.registro === "Fondocassa" ? " • Fondocassa" : "") + "</span></td><td>" + badgeMetodoHtml(m.met) + "</td><td class='right' style='color:var(--green); font-weight:700;'>€ " + fmtEuro(m.ent) + "</td><td class='center'><button class='btn btn-red btn-sm btn-del-c' type='button' data-i='" + rIdx + "' title='Elimina'>×</button></td></tr>";
+      }
+
+      // Tabella Doppia Colonna: Uscite
+      if (tbodyUsc && m.usc > 0) {
+        countUsc++;
+        tbodyUsc.innerHTML += "<tr><td>" + (m.data || "-") + "</td><td><strong>" + m.desc + "</strong><br/><span style='font-size:10.5px; color:var(--muted);'>" + m.sede + (m.registro === "Fondocassa" ? " • Fondocassa" : "") + "</span></td><td>" + badgeMetodoHtml(m.met) + "</td><td class='right' style='color:var(--red); font-weight:700;'>€ " + fmtEuro(m.usc) + "</td><td class='center'><button class='btn btn-red btn-sm btn-del-c' type='button' data-i='" + rIdx + "' title='Elimina'>×</button></td></tr>";
       }
     });
-    document.querySelectorAll(".btn-ed-c").forEach(function (b) { b.addEventListener("click", function () { editingCassaIdx = parseInt(this.getAttribute("data-i"), 10); renderCassa(); }); });
-    document.querySelectorAll(".btn-ok-c").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var i = parseInt(this.getAttribute("data-i"), 10);
-        movimentiCassa[i] = { data: document.getElementById("edD_" + i).value, sede: document.getElementById("edS_" + i).value, desc: document.getElementById("edDesc_" + i).value, met: document.getElementById("edM_" + i).value, ent: parseFloat(document.getElementById("edE_" + i).value) || 0, usc: parseFloat(document.getElementById("edU_" + i).value) || 0 };
-        editingCassaIdx = null; renderCassa(); programmaSyncAutomatico("modifica_cassa");
-      });
-    });
-    document.querySelectorAll(".btn-del-c").forEach(function (b) {
-      b.addEventListener("click", function () { movimentiCassa.splice(parseInt(this.getAttribute("data-i"), 10), 1); editingCassaIdx = null; renderCassa(); programmaSyncAutomatico("elimina_cassa"); });
-    });
-    document.getElementById("totEntrateLbl").textContent = "Totale Entrate: € " + fmtEuro(totE);
-    document.getElementById("totUsciteLbl").textContent = "Totale Uscite: € " + fmtEuro(totU);
-    document.getElementById("saldoContantiLbl").textContent = "Saldo Contanti: € " + fmtEuro(sC);
-    document.getElementById("saldoTraccLbl").textContent = "Saldo Tracciabili: € " + fmtEuro(sT);
-    document.getElementById("saldoNettoLbl").textContent = "Saldo Netto: € " + fmtEuro(saldo);
+
+    if (tbodyEnt && countEnt === 0) {
+      tbodyEnt.innerHTML = "<tr><td colspan='5' class='center' style='color:var(--muted); padding:14px;'>Nessuna entrata nel periodo selezionato.</td></tr>";
+    }
+    if (tbodyUsc && countUsc === 0) {
+      tbodyUsc.innerHTML = "<tr><td colspan='5' class='center' style='color:var(--muted); padding:14px;'>Nessuna uscita nel periodo selezionato.</td></tr>";
+    }
+    if (tbodyPN && filtrati.length === 0) {
+      tbodyPN.innerHTML = "<tr><td colspan='10' class='center' style='color:var(--muted); padding:14px;'>Nessun movimento trovato.</td></tr>";
+    }
+
+    bindAzioniRigaCassa(tbodyPN);
+    bindAzioniRigaCassa(tbodyEnt);
+    bindAzioniRigaCassa(tbodyUsc);
+
+    var lblPeriodo = cassaSelectedPeriod === "TUTTI" ? "Totale" : cassaSelectedPeriod;
+    document.getElementById("kpiEntrateTitle").textContent = "Entrate (" + lblPeriodo + ")";
+    document.getElementById("kpiUsciteTitle").textContent = "Uscite (" + lblPeriodo + ")";
+    document.getElementById("kpiNettoTitle").textContent = "Saldo Netto (" + lblPeriodo + ")";
+    document.getElementById("totEntrateLbl").textContent = "€ " + fmtEuro(totE);
+    document.getElementById("totUsciteLbl").textContent = "€ " + fmtEuro(totU);
+    document.getElementById("saldoContantiLbl").textContent = "€ " + fmtEuro(sC);
+    document.getElementById("saldoTraccLbl").textContent = "€ " + fmtEuro(sT);
+    document.getElementById("saldoNettoLbl").textContent = "€ " + fmtEuro(saldo);
+
+    document.getElementById("ledgerEntTitle").textContent = (cassaActiveView === "fondocassa" ? "ENTRATE FONDOCASSA" : "INCASSI") + " (" + countEnt + ")";
+    document.getElementById("ledgerUscTitle").textContent = (cassaActiveView === "fondocassa" ? "USCITE FONDOCASSA" : "SPESE") + " (" + countUsc + ")";
+    document.getElementById("ledgerEntTot").textContent = "€ " + fmtEuro(totE);
+    document.getElementById("ledgerUscTot").textContent = "€ " + fmtEuro(totU);
   }
 
-  document.getElementById("btnAddCassa").addEventListener("click", function () {
-    var desc = document.getElementById("cassaDesc").value.trim(); if (!desc) { showMessage("Inserisci una descrizione."); return; }
-    movimentiCassa.push({ data: document.getElementById("cassaData").value, sede: document.getElementById("cassaSede").value, desc: desc, met: document.getElementById("cassaMet").value, ent: parseFloat(document.getElementById("cassaEnt").value) || 0, usc: parseFloat(document.getElementById("cassaUsc").value) || 0 });
-    ["cassaDesc", "cassaEnt", "cassaUsc"].forEach(function (id) { document.getElementById(id).value = ""; });
-    renderCassa(); programmaSyncAutomatico("nuovo_movimento_cassa");
+  document.querySelectorAll(".cassa-subtab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".cassa-subtab").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      cassaActiveView = btn.getAttribute("data-cassa-view");
+
+      var pLedger = document.getElementById("cassa-panel-ledger");
+      var pPN = document.getElementById("cassa-panel-primanota");
+      var fReg = document.getElementById("filtroCassaRegistro");
+      var destReg = document.getElementById("cassaRegistroDest");
+
+      if (cassaActiveView === "primanota") {
+        pLedger.classList.remove("active");
+        pPN.classList.add("active");
+        fReg.value = "Tutti";
+      } else if (cassaActiveView === "fondocassa") {
+        pPN.classList.remove("active");
+        pLedger.classList.add("active");
+        fReg.value = "Fondocassa";
+        if (destReg) destReg.value = "Fondocassa";
+      } else {
+        pPN.classList.remove("active");
+        pLedger.classList.add("active");
+        fReg.value = "Incassi e Spese";
+        if (destReg) destReg.value = "Incassi e Spese";
+      }
+      renderCassa();
+    });
   });
 
+  document.getElementById("btnAddCassa").addEventListener("click", function () {
+    var desc = document.getElementById("cassaDesc").value.trim();
+    if (!desc) { showMessage("Inserisci una descrizione."); return; }
+    var dataVal = document.getElementById("cassaData").value.trim() || getOggiStr();
+    var regVal = document.getElementById("cassaRegistroDest").value || "Incassi e Spese";
+    movimentiCassa.push({
+      data: dataVal,
+      sede: document.getElementById("cassaSede").value,
+      desc: desc,
+      met: document.getElementById("cassaMet").value,
+      ent: parseFloat(document.getElementById("cassaEnt").value) || 0,
+      usc: parseFloat(document.getElementById("cassaUsc").value) || 0,
+      registro: regVal,
+      periodo: inferisciPeriodoDaData(dataVal)
+    });
+    ["cassaDesc", "cassaEnt", "cassaUsc"].forEach(function (id) { document.getElementById(id).value = ""; });
+    renderCassa();
+    programmaSyncAutomatico("nuovo_movimento_cassa");
+    showMessage("Movimento registrato in Cassa.");
+  });
+
+  // IMPORTAZIONE DA EXCEL (INCASSI E SPESE / FONDOCASSA)
+  document.getElementById("btnImportExcelCassa").addEventListener("click", function () {
+    document.getElementById("inpImportExcelCassa").click();
+  });
+
+  function formatExcelCellDate(val, fallbackYear, fallbackMonth) {
+    if (val instanceof Date && !isNaN(val.getTime())) {
+      return String(val.getDate()).padStart(2, "0") + "/" + String(val.getMonth() + 1).padStart(2, "0") + "/" + val.getFullYear();
+    }
+    if (typeof val === "number" && val > 20000 && val < 80000) {
+      var utcDays = Math.floor(val - 25569);
+      var d = new Date(utcDays * 86400 * 1000);
+      return String(d.getUTCDate()).padStart(2, "0") + "/" + String(d.getUTCMonth() + 1).padStart(2, "0") + "/" + d.getUTCFullYear();
+    }
+    var s = String(val || "").trim();
+    var m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
+    if (m) {
+      var yr = m[3].length === 2 ? "20" + m[3] : m[3];
+      return m[1].padStart(2, "0") + "/" + m[2].padStart(2, "0") + "/" + yr;
+    }
+    if (fallbackMonth && fallbackYear) {
+      return "01/" + String(fallbackMonth).padStart(2, "0") + "/" + fallbackYear;
+    }
+    return "";
+  }
+
+  function deduceMeseAnnoDaNomeFoglio(sheetName) {
+    var u = String(sheetName || "").toUpperCase();
+    var mappa = { GENNAIO: 1, FEBBRAIO: 2, MARZO: 3, APRILE: 4, MAGGIO: 5, GIUGNO: 6, LUGLIO: 7, AGOSTO: 8, SETTEMBRE: 9, OTTOBRE: 10, NOVEMBRE: 11, DICEMBRE: 12 };
+    var mese = 0;
+    Object.keys(mappa).forEach(function (k) { if (u.indexOf(k) !== -1) mese = mappa[k]; });
+    var annoMatch = u.match(/20(\d{2})/);
+    var anno = annoMatch ? parseInt("20" + annoMatch[1], 10) : 0;
+    if (!anno && u.indexOf("26") !== -1) anno = 2026;
+    if (!anno && mese >= 9) anno = 2025;
+    if (!anno && mese >= 1 && mese <= 6) anno = 2026;
+    return { mese: mese, anno: anno };
+  }
+
+  document.getElementById("inpImportExcelCassa").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (!window.XLSX) { showMessage("Libreria Excel non disponibile."); return; }
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        var wb = window.XLSX.read(new Uint8Array(ev.target.result), { type: "array", cellDates: true });
+        var importati = 0;
+        var isFondocassaFile = f.name.toUpperCase().indexOf("FONDOCASSA") !== -1;
+
+        wb.SheetNames.forEach(function (sName) {
+          var ws = wb.Sheets[sName];
+          var rows = window.XLSX.utils.sheet_to_json(ws, { header: 1, defval: null });
+          if (!rows || !rows.length) return;
+
+          var infoFoglio = deduceMeseAnnoDaNomeFoglio(sName);
+          var registroTipo = (isFondocassaFile || sName.toUpperCase().indexOf("FONDOCASSA") !== -1) ? "Fondocassa" : "Incassi e Spese";
+
+          // Verifica layout Fondocassa (6 colonne: DATA | Entrate | € | DATA | USCITE | €) vs Incassi/Spese (5 colonne: DATA | Incassi | € | Spese | €)
+          var headerRow = rows[2] || rows[1] || [];
+          var col4Str = String(headerRow[3] || "").toUpperCase();
+          var col5Str = String(headerRow[4] || "").toUpperCase();
+          var layout6Col = (col4Str.indexOf("DATA") !== -1 || col5Str.indexOf("USCIT") !== -1);
+
+          for (var r = 3; r < rows.length; r++) {
+            var row = rows[r];
+            if (!row) continue;
+
+            var dEnt = formatExcelCellDate(row[0], infoFoglio.anno, infoFoglio.mese);
+            var descEnt = String(row[1] || "").trim();
+            var impEnt = parseFloat(row[2]);
+
+            if (descEnt && !isNaN(impEnt) && impEnt > 0 && descEnt.toUpperCase().indexOf("TOTALE") === -1) {
+              var sedeE = descEnt.toUpperCase().indexOf("MONREALE") !== -1 ? "Monreale" : "Misilmeri";
+              movimentiCassa.push({
+                data: dEnt || (infoFoglio.mese && infoFoglio.anno ? "01/" + String(infoFoglio.mese).padStart(2, "0") + "/" + infoFoglio.anno : getOggiStr()),
+                sede: sedeE,
+                desc: descEnt,
+                met: inferisciMetodoDaTesto(descEnt),
+                ent: impEnt,
+                usc: 0,
+                registro: registroTipo,
+                periodo: infoFoglio.mese && infoFoglio.anno ? inferisciPeriodoDaData("01/" + String(infoFoglio.mese).padStart(2, "0") + "/" + infoFoglio.anno) : inferisciPeriodoDaData(dEnt)
+              });
+              importati++;
+            }
+
+            var dUsc = layout6Col ? formatExcelCellDate(row[3], infoFoglio.anno, infoFoglio.mese) : dEnt;
+            var descUsc = layout6Col ? String(row[4] || "").trim() : String(row[3] || "").trim();
+            var impUsc = layout6Col ? parseFloat(row[5]) : parseFloat(row[4]);
+
+            if (descUsc && !isNaN(impUsc) && impUsc > 0 && descUsc.toUpperCase().indexOf("TOTALE") === -1) {
+              var sedeU = descUsc.toUpperCase().indexOf("MONREALE") !== -1 ? "Monreale" : "Misilmeri";
+              movimentiCassa.push({
+                data: dUsc || dEnt || (infoFoglio.mese && infoFoglio.anno ? "01/" + String(infoFoglio.mese).padStart(2, "0") + "/" + infoFoglio.anno : getOggiStr()),
+                sede: sedeU,
+                desc: descUsc,
+                met: inferisciMetodoDaTesto(descUsc),
+                ent: 0,
+                usc: impUsc,
+                registro: registroTipo,
+                periodo: infoFoglio.mese && infoFoglio.anno ? inferisciPeriodoDaData("01/" + String(infoFoglio.mese).padStart(2, "0") + "/" + infoFoglio.anno) : inferisciPeriodoDaData(dUsc || dEnt)
+              });
+              importati++;
+            }
+          }
+        });
+
+        renderCassa();
+        programmaSyncAutomatico("import_excel_cassa");
+        showMessage("Importati " + importati + " movimenti da " + f.name + ".");
+      } catch (err) {
+        showMessage("Errore lettura file Excel: " + err.message);
+      }
+    };
+    reader.readAsArrayBuffer(f);
+    this.value = "";
+  });
+
+  // ESPORTAZIONE EXCEL MULTI-FOGLIO FEDELE AI MODELLI SMA (INCASSI E SPESE MENSILI + FONDOCASSA + PRIMA NOTA)
   document.getElementById("btnExportExcelCassa").addEventListener("click", async function () {
     if (!window.XLSX) { showMessage("Libreria Excel non disponibile."); return; }
-    var rows = [["Data", "Sede", "Descrizione", "Metodo", "Entrate", "Uscite", "Saldo"]], s = 0;
-    getMovimentiFiltrati().forEach(function (it) { s += (it.m.ent - it.m.usc); rows.push([it.m.data, it.m.sede, it.m.desc, it.m.met, it.m.ent, it.m.usc, s]); });
+    movimentiCassa.forEach(normalizzaMovimentoCassa);
     var wb = window.XLSX.utils.book_new();
-    window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(rows), "Cassa");
-    var fn = "Cassa_SMA_28-11-2026.xlsx";
+
+    // Foglio 1: Prima Nota Completa
+    var rowsPN = [["DATA", "REGISTRO", "SEDE", "DESCRIZIONE", "METODO", "ENTRATE (€)", "USCITE (€)", "SALDO PROGRESSIVO (€)"]], s = 0;
+    getMovimentiFiltrati().forEach(function (it) {
+      s += (it.m.ent - it.m.usc);
+      rowsPN.push([it.m.data, it.m.registro, it.m.sede, it.m.desc, it.m.met, it.m.ent || "", it.m.usc || "", Number(s.toFixed(2))]);
+    });
+    var wsPN = window.XLSX.utils.aoa_to_sheet(rowsPN);
+    wsPN["!cols"] = [{ wch: 12 }, { wch: 16 }, { wch: 12 }, { wch: 42 }, { wch: 18 }, { wch: 14 }, { wch: 14 }, { wch: 18 }];
+    window.XLSX.utils.book_append_sheet(wb, wsPN, "PRIMA NOTA COMPLETA");
+
+    // Foglio 2: Fondocassa 2026-2027 (Doppia Colonna Entrate / Uscite)
+    var fcEnt = movimentiCassa.filter(function (m) { return m.registro === "Fondocassa" && m.ent > 0; });
+    var fcUsc = movimentiCassa.filter(function (m) { return m.registro === "Fondocassa" && m.usc > 0; });
+    var rowsFC = [["", "FONDOCASSA 2026/2027"], [], ["DATA", "Entrate", "€", "DATA", "USCITE", "€"]];
+    var maxFC = Math.max(fcEnt.length, fcUsc.length);
+    for (var i = 0; i < maxFC; i++) {
+      var e = fcEnt[i], u = fcUsc[i];
+      rowsFC.push([e ? e.data : "", e ? e.desc : "", e ? e.ent : "", u ? u.data : "", u ? u.desc : "", u ? u.usc : ""]);
+    }
+    var totFCE = fcEnt.reduce(function (t, x) { return t + x.ent; }, 0);
+    var totFCU = fcUsc.reduce(function (t, x) { return t + x.usc; }, 0);
+    rowsFC.push([], ["", "TOTALE ENTRATE FONDOCASSA", Number(totFCE.toFixed(2)), "", "TOTALE USCITE FONDOCASSA", Number(totFCU.toFixed(2))]);
+    rowsFC.push(["", "", "", "", "SALDO NETTO FONDOCASSA", Number((totFCE - totFCU).toFixed(2))]);
+    var wsFC = window.XLSX.utils.aoa_to_sheet(rowsFC);
+    wsFC["!cols"] = [{ wch: 12 }, { wch: 38 }, { wch: 12 }, { wch: 12 }, { wch: 38 }, { wch: 12 }];
+    window.XLSX.utils.book_append_sheet(wb, wsFC, "FONDOCASSA 2026-2027");
+
+    // Fogli Mensili per Incassi e Spese
+    var periodiMap = {};
+    movimentiCassa.filter(function (m) { return m.registro !== "Fondocassa"; }).forEach(function (m) {
+      var p = m.periodo || inferisciPeriodoDaData(m.data);
+      if (!periodiMap[p]) periodiMap[p] = [];
+      periodiMap[p].push(m);
+    });
+    Object.keys(periodiMap).sort(function (a, b) { return ordineCronologicoPeriodo(a) - ordineCronologicoPeriodo(b); }).forEach(function (p) {
+      var list = periodiMap[p];
+      var entList = list.filter(function (x) { return x.ent > 0; });
+      var uscList = list.filter(function (x) { return x.usc > 0; });
+      var rM = [["", "INCASSI E SPESE " + p], [], ["DATA", "Incassi", "€", "Spese", "€"]];
+      var maxR = Math.max(entList.length, uscList.length);
+      for (var k = 0; k < maxR; k++) {
+        var ei = entList[k], ui = uscList[k];
+        rM.push([ei ? ei.data : (ui ? ui.data : ""), ei ? ei.desc : "", ei ? ei.ent : "", ui ? ui.desc : "", ui ? ui.usc : ""]);
+      }
+      var tE = entList.reduce(function (t, x) { return t + x.ent; }, 0);
+      var tU = uscList.reduce(function (t, x) { return t + x.usc; }, 0);
+      rM.push([], ["", "TOTALE INCASSI", Number(tE.toFixed(2)), "TOTALE SPESE", Number(tU.toFixed(2))]);
+      var wsM = window.XLSX.utils.aoa_to_sheet(rM);
+      wsM["!cols"] = [{ wch: 12 }, { wch: 42 }, { wch: 13 }, { wch: 38 }, { wch: 13 }];
+      window.XLSX.utils.book_append_sheet(wb, wsM, p.substring(0, 31));
+    });
+
+    var fn = "Contabilita_Cassa_SMA_" + getOggiStr().replace(/\//g, "-") + ".xlsx";
     window.XLSX.writeFile(wb, fn);
     try { await caricaFileSuDriveFileCreati(new Blob([window.XLSX.write(wb, { bookType: "xlsx", type: "array" })]), fn, "Esportazioni Cassa"); } catch (e) {}
-    showMessage("Esportato Excel: " + fn);
+    showMessage("Esportato Excel multi-foglio: " + fn);
   });
 
+  document.getElementById("filtroCassaRegistro").addEventListener("change", renderCassa);
   document.getElementById("filtroCassaSede").addEventListener("change", renderCassa);
   document.getElementById("filtroCassaMet").addEventListener("change", renderCassa);
   document.getElementById("filtroCassaTesto").addEventListener("keyup", renderCassa);
   document.getElementById("btnResetFiltriCassa").addEventListener("click", function () {
-    document.getElementById("filtroCassaSede").value = "Tutte"; document.getElementById("filtroCassaMet").value = "Tutti"; document.getElementById("filtroCassaTesto").value = ""; renderCassa();
+    document.getElementById("filtroCassaRegistro").value = "Tutti";
+    document.getElementById("filtroCassaSede").value = "Tutte";
+    document.getElementById("filtroCassaMet").value = "Tutti";
+    document.getElementById("filtroCassaTesto").value = "";
+    cassaSelectedPeriod = "TUTTI";
+    renderCassa();
   });
 
   function renderDocumentiModulistica() {
@@ -2330,6 +3105,457 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.getElementById("searchDocMod").addEventListener("keyup", renderDocumentiModulistica);
 
+  
+  // =========================================================
+  // AREA: DATABASE LEZIONI (Modulo isolato + Sync Cloud/Local)
+  // =========================================================
+  var DATABASE_LEZIONI_SEED = [{"id": 1700000000001, "annoAcc": "A.A 2026-2027", "nome": "Ludovica Falletta", "sede": "Misilmeri", "materie": "Pianoforte + Solfeggio", "giorno": "Martedì", "inizio": "10/09/2026", "iscrizione": "27/08/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000002, "annoAcc": "A.A 2026-2027", "nome": "Alice Cardinale", "sede": "Misilmeri", "materie": "Canto", "giorno": "Martedì", "inizio": "", "iscrizione": "01/09/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-08-31": "S", "2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S"}, "note": ""}, {"id": 1700000000003, "annoAcc": "A.A 2026-2027", "nome": "Maria La Rocca", "sede": "Misilmeri", "materie": "Solfeggio + Canto", "giorno": "Giovedì", "inizio": "10/09/2026", "iscrizione": "02/09/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000004, "annoAcc": "A.A 2026-2027", "nome": "Francesca Caracausi", "sede": "Misilmeri", "materie": "Canto", "giorno": "Martedì", "inizio": "08/09/2026", "iscrizione": "03/09/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000005, "annoAcc": "A.A 2026-2027", "nome": "Antonino Amato", "sede": "Misilmeri", "materie": "Pianoforte + Canto", "giorno": "Giovedì", "inizio": "10/09/2026", "iscrizione": "03/09/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000006, "annoAcc": "A.A 2026-2027", "nome": "Teresa Colletta", "sede": "Misilmeri", "materie": "Canto", "giorno": "Martedì", "inizio": "08/09/2026", "iscrizione": "08/09/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000007, "annoAcc": "A.A 2026-2027", "nome": "Salvatore Mantegna", "sede": "Misilmeri", "materie": "Pianoforte + Solfeggio", "giorno": "Giovedì", "inizio": "", "iscrizione": "02/09/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000008, "annoAcc": "A.A 2026-2027", "nome": "Marco Orlando", "sede": "Misilmeri", "materie": "Batteria + Solfeggio", "giorno": "Giovedì", "inizio": "", "iscrizione": "02/09/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S"}, "note": ""}, {"id": 1700000000009, "annoAcc": "A.A 2026-2027", "nome": "Noemi Cirrito", "sede": "Misilmeri", "materie": "Canto", "giorno": "Martedì", "inizio": "08/09/2026", "iscrizione": "", "mensile": 120.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S"}, "note": ""}, {"id": 1700000000010, "annoAcc": "A.A 2026-2027", "nome": "Alessio Barbarossa", "sede": "Misilmeri", "materie": "Violino + Solfeggio", "giorno": "Martedì", "inizio": "08/09/2026", "iscrizione": "02/06/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000011, "annoAcc": "A.A 2026-2027", "nome": "Laura Pisa", "sede": "Misilmeri", "materie": "Violino + Canto", "giorno": "Martedì", "inizio": "08/09/2026", "iscrizione": "", "mensile": 135.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000012, "annoAcc": "A.A 2026-2027", "nome": "Aurelio Iuculano", "sede": "Misilmeri", "materie": "Pianoforte + Solfeggio", "giorno": "Giovedì", "inizio": "10/09/2026", "iscrizione": "08/09/2026", "mensile": 195.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000013, "annoAcc": "A.A 2026-2027", "nome": "Dominique Iuculano", "sede": "Misilmeri", "materie": "Canto + Batteria", "giorno": "Martedì", "inizio": "10/09/2026", "iscrizione": "01/09/2026", "mensile": 180.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000014, "annoAcc": "A.A 2026-2027", "nome": "Giovanna Leone", "sede": "Misilmeri", "materie": "Solfeggio + Pianoforte", "giorno": "Martedì", "inizio": "08/09/2026", "iscrizione": "", "mensile": 130.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000015, "annoAcc": "A.A 2026-2027", "nome": "Francesco Chirco", "sede": "Misilmeri", "materie": "Batteria", "giorno": "Venerdì", "inizio": "10/09/2026", "iscrizione": "", "mensile": 75.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000016, "annoAcc": "A.A 2026-2027", "nome": "Floris Dante", "sede": "Misilmeri", "materie": "Batteria", "giorno": "Giovedì", "inizio": "10/09/2026", "iscrizione": "", "mensile": 75.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000017, "annoAcc": "A.A 2026-2027", "nome": "Aurora Lombardo", "sede": "Misilmeri", "materie": "Solfeggio + Canto", "giorno": "Giovedì", "inizio": "10/09/2026", "iscrizione": "", "mensile": 135.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000018, "annoAcc": "A.A 2026-2027", "nome": "Sharon Saitta", "sede": "Misilmeri", "materie": "Canto", "giorno": "Giovedì", "inizio": "10/09/2026", "iscrizione": "10/09/2026", "mensile": 115.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000019, "annoAcc": "A.A 2026-2027", "nome": "Chiara Guttilla", "sede": "Misilmeri", "materie": "Canto", "giorno": "Giovedì", "inizio": "10/09/2026", "iscrizione": "10/09/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000020, "annoAcc": "A.A 2026-2027", "nome": "Antonina Simonetti", "sede": "Misilmeri", "materie": "Canto", "giorno": "Lunedì", "inizio": "14/09/2026", "iscrizione": "", "mensile": 120.0, "prova": false, "settimane": {"2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000021, "annoAcc": "A.A 2026-2027", "nome": "Tiziana Albano", "sede": "Misilmeri", "materie": "Canto", "giorno": "Lunedì", "inizio": "14/09/2026", "iscrizione": "", "mensile": 120.0, "prova": false, "settimane": {"2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000022, "annoAcc": "A.A 2026-2027", "nome": "Emma Marchi", "sede": "Misilmeri", "materie": "Canto + Solfeggio", "giorno": "Lunedì", "inizio": "14/09/2026", "iscrizione": "", "mensile": 135.0, "prova": false, "settimane": {"2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S", "2026-12-14": "S", "2026-12-21": "S", "2026-12-28": "S"}, "note": ""}, {"id": 1700000000023, "annoAcc": "A.A 2026-2027", "nome": "Mirko Gioeli", "sede": "Misilmeri", "materie": "Pianoforte", "giorno": "Martedì", "inizio": "15/09/2026", "iscrizione": "15/09/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S"}, "note": ""}, {"id": 1700000000024, "annoAcc": "A.A 2026-2027", "nome": "Paola Lombardo", "sede": "Misilmeri", "materie": "Canto", "giorno": "Mercoledì", "inizio": "07/10/2026", "iscrizione": "15/09/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000025, "annoAcc": "A.A 2026-2027", "nome": "Salvatore Spallina", "sede": "Misilmeri", "materie": "Batteria", "giorno": "Giovedì", "inizio": "17/09/2026", "iscrizione": "17/09/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S"}, "note": ""}, {"id": 1700000000026, "annoAcc": "A.A 2026-2027", "nome": "Sara Sansone", "sede": "Monreale", "materie": "Solfeggio + Canto", "giorno": "Lunedì", "inizio": "21/09/2026", "iscrizione": "21/09/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000027, "annoAcc": "A.A 2026-2027", "nome": "Clara Di Martino", "sede": "Monreale", "materie": "Solfeggio + Pianoforte", "giorno": "Lunedì", "inizio": "21/09/2026", "iscrizione": "21/09/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000028, "annoAcc": "A.A 2026-2027", "nome": "Michele Privolizzi", "sede": "Monreale", "materie": "Solfeggio + Pianoforte + Canto", "giorno": "Lunedì", "inizio": "18/09/2026", "iscrizione": "", "mensile": 210.0, "prova": false, "settimane": {"2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-09-14": "S"}, "note": ""}, {"id": 1700000000029, "annoAcc": "A.A 2026-2027", "nome": "Marco Morello", "sede": "Misilmeri", "materie": "Batteria", "giorno": "Lunedì", "inizio": "10/09/2026", "iscrizione": "08/09/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-09-07": "S", "2026-09-14": "S", "2026-09-21": "S", "2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000030, "annoAcc": "A.A 2026-2027", "nome": "Isabella Salamone", "sede": "Monreale", "materie": "Solfeggio + Chitarra", "giorno": "Lunedì", "inizio": "12/10/2026", "iscrizione": "22/09/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000031, "annoAcc": "A.A 2026-2027", "nome": "Lo Franco Lo Franco", "sede": "Misilmeri", "materie": "Batteria", "giorno": "Lunedì", "inizio": "25/09/2026", "iscrizione": "25/09/2026", "mensile": 65.0, "prova": false, "settimane": {"2026-09-21": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S", "2026-12-14": "S", "2026-12-21": "S"}, "note": ""}, {"id": 1700000000032, "annoAcc": "A.A 2026-2027", "nome": "Loide Tantillo", "sede": "Misilmeri", "materie": "Solfeggio + Canto", "giorno": "Giovedì", "inizio": "01/10/2026", "iscrizione": "29/09/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S"}, "note": ""}, {"id": 1700000000033, "annoAcc": "A.A 2026-2027", "nome": "Francesco Romano", "sede": "Misilmeri", "materie": "Batteria", "giorno": "Venerdì", "inizio": "02/10/2026", "iscrizione": "01/10/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000034, "annoAcc": "A.A 2026-2027", "nome": "Karol Lo Piccolo", "sede": "Misilmeri", "materie": "Batteria", "giorno": "Giovedì", "inizio": "29/10/2026", "iscrizione": "29/10/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S"}, "note": ""}, {"id": 1700000000035, "annoAcc": "A.A 2026-2027", "nome": "Mattia Raccuglia", "sede": "Misilmeri", "materie": "Batteria", "giorno": "Venerdì", "inizio": "", "iscrizione": "", "mensile": 120.0, "prova": false, "settimane": {"2026-09-28": "S", "2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S"}, "note": ""}, {"id": 1700000000036, "annoAcc": "A.A 2026-2027", "nome": "Marta Chinnici", "sede": "Misilmeri", "materie": "Strumento", "giorno": "Mercoledì", "inizio": "18/11/2026", "iscrizione": "07/10/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S", "2026-12-14": "S"}, "note": ""}, {"id": 1700000000037, "annoAcc": "A.A 2026-2027", "nome": "Laura Giordano", "sede": "Misilmeri", "materie": "Canto", "giorno": "Mercoledì", "inizio": "07/10/2026", "iscrizione": "07/10/2026", "mensile": 120.0, "prova": false, "settimane": {}, "note": ""}, {"id": 1700000000038, "annoAcc": "A.A 2026-2027", "nome": "Martina Caronna", "sede": "Misilmeri", "materie": "Canto", "giorno": "Mercoledì", "inizio": "07/10/2026", "iscrizione": "07/10/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-10-05": "S", "2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000039, "annoAcc": "A.A 2026-2027", "nome": "Alessandra Guarda", "sede": "Misilmeri", "materie": "Chitarra + Solfeggio", "giorno": "Mercoledì", "inizio": "14/10/2026", "iscrizione": "26/08/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-10-12": "S", "2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S"}, "note": ""}, {"id": 1700000000040, "annoAcc": "A.A 2026-2027", "nome": "Giulia Vasta", "sede": "Misilmeri", "materie": "Strumento", "giorno": "Mercoledì", "inizio": "11/11/2026", "iscrizione": "21/10/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S", "2026-12-14": "S"}, "note": ""}, {"id": 1700000000041, "annoAcc": "A.A 2026-2027", "nome": "Kristel Lo Bue", "sede": "Misilmeri", "materie": "Strumento", "giorno": "Mercoledì", "inizio": "", "iscrizione": "21/10/2026", "mensile": 120.0, "prova": true, "settimane": {"2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S"}, "note": ""}, {"id": 1700000000042, "annoAcc": "A.A 2026-2027", "nome": "Nathan Infantino", "sede": "Misilmeri", "materie": "Solfeggio + Pianoforte", "giorno": "Giovedì", "inizio": "19/11/2026", "iscrizione": "22/10/2026", "mensile": 130.0, "prova": false, "settimane": {"2026-10-19": "S", "2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S", "2026-12-14": "S"}, "note": ""}, {"id": 1700000000043, "annoAcc": "A.A 2026-2027", "nome": "Phebe Infantino", "sede": "Misilmeri", "materie": "Strumento", "giorno": "Martedì", "inizio": "24/11/2026", "iscrizione": "27/10/2026", "mensile": 115.0, "prova": false, "settimane": {"2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S", "2026-12-14": "S", "2026-12-21": "S"}, "note": ""}, {"id": 1700000000044, "annoAcc": "A.A 2026-2027", "nome": "Giulio Falcetta", "sede": "Misilmeri", "materie": "Strumento", "giorno": "Mercoledì", "inizio": "25/11/2026", "iscrizione": "28/10/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-10-26": "S", "2026-11-02": "S", "2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S", "2026-12-14": "S", "2026-12-21": "S"}, "note": ""}, {"id": 1700000000045, "annoAcc": "A.A 2026-2027", "nome": "Simone Ingui", "sede": "Misilmeri", "materie": "Strumento", "giorno": "Lunedì", "inizio": "", "iscrizione": "30/10/2026", "mensile": 120.0, "prova": true, "settimane": {"2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S"}, "note": ""}, {"id": 1700000000046, "annoAcc": "A.A 2026-2027", "nome": "Busè Cecilia", "sede": "Monreale", "materie": "Solfeggio + Pianoforte", "giorno": "Venerdì", "inizio": "06/11/2026", "iscrizione": "06/11/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-11-02": "S"}, "note": ""}, {"id": 1700000000047, "annoAcc": "A.A 2026-2027", "nome": "Jaquilin Baudo", "sede": "Misilmeri", "materie": "Canto", "giorno": "Martedì", "inizio": "17/11/2026", "iscrizione": "10/11/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S", "2026-12-14": "S"}, "note": ""}, {"id": 1700000000048, "annoAcc": "A.A 2026-2027", "nome": "Simona Manzella", "sede": "Misilmeri", "materie": "Basso", "giorno": "Mercoledì", "inizio": "11/11/2026", "iscrizione": "10/11/2026", "mensile": 120.0, "prova": false, "settimane": {"2026-11-09": "S", "2026-11-16": "S", "2026-11-23": "S", "2026-11-30": "S", "2026-12-07": "S"}, "note": ""}, {"id": 1700000000049, "annoAcc": "A.A 2026-2027", "nome": "Noemi Vitale", "sede": "Monreale", "materie": "Solfeggio + Canto", "giorno": "Lunedì", "inizio": "27/11/2026", "iscrizione": "27/11/2026", "mensile": 135.0, "prova": false, "settimane": {"2026-11-30": "S", "2026-12-07": "S", "2026-12-14": "S", "2026-12-21": "S", "2026-11-23": "S"}, "note": ""}];
+  var databaseLezioni = [];
+  var dblEditingId = null;
+
+  var DBL_GIORNI_OFFSET = {
+    "Lunedì": 0, "Martedì": 1, "Mercoledì": 2, "Giovedì": 3, "Venerdì": 4, "Sabato": 5
+  };
+
+  var DBL_MESI_NOMI = {
+    "09": "Settembre", "10": "Ottobre", "11": "Novembre", "12": "Dicembre",
+    "01": "Gennaio", "02": "Febbraio", "03": "Marzo", "04": "Aprile", "05": "Maggio", "06": "Giugno"
+  };
+
+  function dblGetAnnoInizio(aaStr) {
+    var m = String(aaStr || "A.A 2026-2027").match(/(20\d\d)/);
+    return m ? parseInt(m[1], 10) : 2026;
+  }
+
+  // Genera tutte le settimane solari (da Lunedì a Sabato) per l'anno accademico Settembre -> Giugno
+  function dblGeneraSettimaneAnno(aaStr) {
+    var y1 = dblGetAnnoInizio(aaStr);
+    var y2 = y1 + 1;
+    var start = new Date(y1, 7, 31); // 31 Agosto (lunedì della prima settimana di settembre 2026)
+    // Trova il lunedì della settimana del 1 settembre
+    var sep1 = new Date(y1, 8, 1);
+    var day = sep1.getDay(); // 0=Dom, 1=Lun...
+    var diffToMon = (day === 0 ? -6 : 1 - day);
+    start = new Date(y1, 8, 1 + diffToMon);
+    var end = new Date(y2, 5, 30); // 30 Giugno
+
+    var weeks = [];
+    var cur = new Date(start.getTime());
+    while (cur <= end) {
+      var mon = new Date(cur.getTime());
+      var sat = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 5);
+      // Mese di riferimento della settimana: basato sul giovedì (standard ISO) così ogni settimana appartiene univocamente a 1 mese
+      var thu = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 3);
+      var ym = thu.getFullYear() + "-" + String(thu.getMonth() + 1).padStart(2, "0");
+      var key = mon.getFullYear() + "-" + String(mon.getMonth() + 1).padStart(2, "0") + "-" + String(mon.getDate()).padStart(2, "0");
+      var label = String(mon.getDate()).padStart(2, "0") + "/" + String(mon.getMonth() + 1).padStart(2, "0") + " - " + String(sat.getDate()).padStart(2, "0") + "/" + String(sat.getMonth() + 1).padStart(2, "0");
+      weeks.push({
+        key: key,
+        ym: ym,
+        mon: mon,
+        label: label
+      });
+      cur.setDate(cur.getDate() + 7);
+    }
+    return weeks;
+  }
+
+  function dblDataLezioneNellaSettimana(monDate, giornoNome) {
+    var off = DBL_GIORNI_OFFSET[giornoNome] !== undefined ? DBL_GIORNI_OFFSET[giornoNome] : 0;
+    var d = new Date(monDate.getFullYear(), monDate.getMonth(), monDate.getDate() + off);
+    return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
+  }
+
+  function dblContaSettimanePrevisteMese(aaStr, ymFiltro, giornoNome) {
+    if (ymFiltro === "ALL") return "-";
+    var parts = ymFiltro.split("-");
+    var y = parseInt(parts[0], 10);
+    var m = parseInt(parts[1], 10) - 1;
+    // Se l'utente cambia A.A., adatta l'anno al mese scelto
+    var yBase = dblGetAnnoInizio(aaStr);
+    y = (m >= 8) ? yBase : (yBase + 1);
+    var targetDow = ((DBL_GIORNI_OFFSET[giornoNome] !== undefined ? DBL_GIORNI_OFFSET[giornoNome] : 0) + 1) % 7;
+    var count = 0;
+    var d = new Date(y, m, 1);
+    while (d.getMonth() === m) {
+      if (d.getDay() === targetDow) count++;
+      d.setDate(d.getDate() + 1);
+    }
+    return count;
+  }
+
+  function dblPopolaSelectAA() {
+    var sel = document.getElementById("dblFiltroAA");
+    if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = "";
+    (anniAccademici || ["A.A 2026-2027"]).forEach(function (aa) {
+      var opt = document.createElement("option");
+      opt.value = aa; opt.textContent = aa;
+      sel.appendChild(opt);
+    });
+    if (cur && Array.from(sel.options).some(function (o) { return o.value === cur; })) sel.value = cur;
+  }
+
+  function dblProssimoStato(st) {
+    if (!st) return "S";
+    if (st === "S") return "A";
+    if (st === "A") return "R";
+    if (st === "R") return "F";
+    return "";
+  }
+
+  function dblDescrizioneCorsoDaTipo(tipo) {
+    if (tipo === "CantoStrumento") return "Canto / Strumento + Solfeggio";
+    if (tipo === "Light") return "Strumentale Light";
+    return "Strumento / Canto";
+  }
+
+  function renderDatabaseLezioni() {
+    var thead = document.getElementById("dblThead");
+    var tbody = document.getElementById("dblTbody");
+    if (!thead || !tbody) return;
+
+    dblPopolaSelectAA();
+    var aaSel = document.getElementById("dblFiltroAA").value || "A.A 2026-2027";
+    var ymSel = document.getElementById("dblFiltroMese").value || "2026-12";
+    var sedeSel = document.getElementById("dblFiltroSede").value || "ALL";
+    var giornoSel = document.getElementById("dblFiltroGiorno").value || "ALL";
+    var q = (document.getElementById("dblSearchInput").value || "").toLowerCase().trim();
+
+    // Adatta ymSel all'anno accademico selezionato
+    var ymEffettivo = ymSel;
+    if (ymSel !== "ALL") {
+      var mPart = ymSel.split("-")[1];
+      var yBase = dblGetAnnoInizio(aaSel);
+      ymEffettivo = (parseInt(mPart, 10) >= 9 ? yBase : yBase + 1) + "-" + mPart;
+    }
+
+    var allWeeks = dblGeneraSettimaneAnno(aaSel);
+    var visibleWeeks = ymEffettivo === "ALL"
+      ? allWeeks
+      : allWeeks.filter(function (w) { return w.ym === ymEffettivo; });
+
+    // Costruzione intestazione doppia (Mesi -> Settimane)
+    var monthGroups = [];
+    visibleWeeks.forEach(function (w) {
+      var mCode = w.ym.split("-")[1];
+      var yCode = w.ym.split("-")[0];
+      var mLabel = (DBL_MESI_NOMI[mCode] || mCode) + " " + yCode;
+      if (!monthGroups.length || monthGroups[monthGroups.length - 1].label !== mLabel) {
+        monthGroups.push({ label: mLabel, span: 1 });
+      } else {
+        monthGroups[monthGroups.length - 1].span++;
+      }
+    });
+
+    var hRow1 = '<tr>'
+      + '<th rowspan="2" class="dbl-sticky-col" style="min-width:170px; text-align:left;">Allievo / Associato</th>'
+      + '<th rowspan="2">Sede</th>'
+      + '<th rowspan="2">Materie</th>'
+      + '<th rowspan="2">Giorno</th>'
+      + '<th rowspan="2">Inizio</th>'
+      + '<th rowspan="2">Iscriz.</th>'
+      + '<th rowspan="2">Mensile</th>';
+    monthGroups.forEach(function (g) {
+      hRow1 += '<th colspan="' + g.span + '">' + g.label + '</th>';
+    });
+    hRow1 += '<th rowspan="2">Previste<br/><small>(4/5 sett.)</small></th>'
+      + '<th rowspan="2">Svolte</th>'
+      + '<th rowspan="2">Ass. / Rec.</th>'
+      + '<th rowspan="2">Azioni</th></tr>';
+
+    var hRow2 = '<tr class="dbl-subhead">';
+    visibleWeeks.forEach(function (w) {
+      hRow2 += '<th title="Settimana ' + w.label + '">' + w.label + '</th>';
+    });
+    hRow2 += '</tr>';
+    thead.innerHTML = hRow1 + hRow2;
+
+    // Filtra righe
+    var filtrati = databaseLezioni.filter(function (row) {
+      if ((row.annoAcc || "A.A 2026-2027") !== aaSel) return false;
+      if (sedeSel !== "ALL" && String(row.sede || "").toLowerCase() !== sedeSel.toLowerCase()) return false;
+      if (giornoSel !== "ALL" && row.giorno !== giornoSel) return false;
+      if (q) {
+        var hay = (row.nome + " " + row.materie + " " + row.sede + " " + row.giorno).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    tbody.innerHTML = "";
+    var totSvolteMese = 0;
+    var totAssRecMese = 0;
+
+    if (!filtrati.length) {
+      var emptyTr = document.createElement("tr");
+      emptyTr.innerHTML = '<td colspan="' + (11 + visibleWeeks.length) + '" style="text-align:center; padding:20px; color:var(--muted);">Nessun allievo trovato con i filtri correnti. Usa <strong>"Carica Database 26-27 (49 Allievi)"</strong> o <strong>"+ Aggiungi Allievo"</strong>.</td>';
+      tbody.appendChild(emptyTr);
+    }
+
+    filtrati.forEach(function (row) {
+      if (!row.settimane) row.settimane = {};
+      var tr = document.createElement("tr");
+      var badgeProva = row.prova ? ' <span class="badge badge-warn" style="font-size:10px;">PROVA</span>' : '';
+      var htmlRow = '<td class="dbl-sticky-col">' + row.nome + badgeProva + '</td>'
+        + '<td>' + (row.sede || "-") + '</td>'
+        + '<td>' + (row.materie || "-") + '</td>'
+        + '<td><strong>' + (row.giorno || "-") + '</strong></td>'
+        + '<td>' + (row.inizio || "-") + '</td>'
+        + '<td>' + (row.iscrizione || "-") + '</td>'
+        + '<td class="right">€ ' + fmtEuro(row.mensile) + '</td>';
+
+      var svolteRiga = 0;
+      var assRecRiga = 0;
+
+      visibleWeeks.forEach(function (w) {
+        var st = row.settimane[w.key] || "";
+        if (st === "S") { svolteRiga++; totSvolteMese++; }
+        if (st === "A" || st === "R") { assRecRiga++; totAssRecMese++; }
+        var dataGiorno = dblDataLezioneNellaSettimana(w.mon, row.giorno);
+        var cls = st ? ("dbl-st-" + st) : "dbl-st-empty";
+        var txt = st ? (st + " · " + dataGiorno) : dataGiorno;
+        htmlRow += '<td style="text-align:center; padding:4px;">'
+          + '<button type="button" class="dbl-cell-btn ' + cls + '" data-dbl-id="' + row.id + '" data-week-key="' + w.key + '" title="Clicca per cambiare stato (' + dataGiorno + ')">' + txt + '</button>'
+          + '</td>';
+      });
+
+      var previste = ymEffettivo === "ALL"
+        ? visibleWeeks.length
+        : dblContaSettimanePrevisteMese(aaSel, ymEffettivo, row.giorno);
+
+      htmlRow += '<td class="center"><strong>' + previste + '</strong></td>'
+        + '<td class="center" style="color:var(--green); font-weight:800;">' + svolteRiga + '</td>'
+        + '<td class="center" style="color:#b45309; font-weight:700;">' + assRecRiga + '</td>'
+        + '<td class="center">'
+        + '<button type="button" class="btn btn-outline btn-sm" data-dbl-edit="' + row.id + '">Mod.</button> '
+        + '<button type="button" class="btn btn-red btn-sm" data-dbl-del="' + row.id + '">×</button>'
+        + '</td>';
+
+      tr.innerHTML = htmlRow;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById("dblKpiTotale").textContent = filtrati.length;
+    document.getElementById("dblKpiSettimaneMese").textContent = ymEffettivo === "ALL" ? (visibleWeeks.length + " sett.") : (visibleWeeks.length + " sett. solari");
+    document.getElementById("dblKpiSvolteMese").textContent = totSvolteMese;
+    document.getElementById("dblKpiAssenzeMese").textContent = totAssRecMese;
+  }
+
+  // Delegazione click su celle, modifica ed eliminazione in DATABASE LEZIONI
+  var dblTableEl = document.getElementById("dblMainTable");
+  if (dblTableEl) {
+    dblTableEl.addEventListener("click", function (e) {
+      var cellBtn = e.target.closest("[data-dbl-id][data-week-key]");
+      if (cellBtn) {
+        var id = Number(cellBtn.getAttribute("data-dbl-id"));
+        var wk = cellBtn.getAttribute("data-week-key");
+        var item = databaseLezioni.find(function (x) { return Number(x.id) === id; });
+        if (item) {
+          if (!item.settimane) item.settimane = {};
+          var next = dblProssimoStato(item.settimane[wk] || "");
+          if (next) item.settimane[wk] = next;
+          else delete item.settimane[wk];
+          renderDatabaseLezioni();
+          programmaSyncAutomatico("aggiorna_settimana_lezione");
+        }
+        return;
+      }
+      var editBtn = e.target.closest("[data-dbl-edit]");
+      if (editBtn) {
+        var editId = Number(editBtn.getAttribute("data-dbl-edit"));
+        var rec = databaseLezioni.find(function (x) { return Number(x.id) === editId; });
+        if (rec) {
+          dblEditingId = rec.id;
+          document.getElementById("dblFormTitolo").textContent = "Modifica Allievo: " + rec.nome;
+          document.getElementById("dblInpNome").value = rec.nome || "";
+          document.getElementById("dblInpSede").value = rec.sede || "Misilmeri";
+          document.getElementById("dblInpMaterie").value = rec.materie || "";
+          document.getElementById("dblInpGiorno").value = rec.giorno || "Lunedì";
+          document.getElementById("dblInpInizio").value = rec.inizio || "";
+          document.getElementById("dblInpIscrizione").value = rec.iscrizione || "";
+          document.getElementById("dblInpMensile").value = Number(rec.mensile || 120).toFixed(2);
+          document.getElementById("dblInpProva").value = rec.prova ? "si" : "no";
+          document.getElementById("dblFormBox").style.display = "block";
+        }
+        return;
+      }
+      var delBtn = e.target.closest("[data-dbl-del]");
+      if (delBtn) {
+        var delId = Number(delBtn.getAttribute("data-dbl-del"));
+        databaseLezioni = databaseLezioni.filter(function (x) { return Number(x.id) !== delId; });
+        renderDatabaseLezioni();
+        programmaSyncAutomatico("elimina_riga_database_lezioni");
+        showMessage("Allievo rimosso dal Database Lezioni.");
+      }
+    });
+  }
+
+  ["dblFiltroAA", "dblFiltroMese", "dblFiltroSede", "dblFiltroGiorno"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("change", renderDatabaseLezioni);
+  });
+  var dblSearchEl = document.getElementById("dblSearchInput");
+  if (dblSearchEl) dblSearchEl.addEventListener("input", renderDatabaseLezioni);
+
+  var btnDblNuova = document.getElementById("btnDblNuovaRiga");
+  if (btnDblNuova) {
+    btnDblNuova.addEventListener("click", function () {
+      dblEditingId = null;
+      document.getElementById("dblFormTitolo").textContent = "Nuovo Allievo nel Database Lezioni";
+      document.getElementById("dblInpNome").value = "";
+      document.getElementById("dblInpSede").value = "Misilmeri";
+      document.getElementById("dblInpMaterie").value = "";
+      document.getElementById("dblInpGiorno").value = "Lunedì";
+      document.getElementById("dblInpInizio").value = "";
+      document.getElementById("dblInpIscrizione").value = "";
+      document.getElementById("dblInpMensile").value = "120.00";
+      document.getElementById("dblInpProva").value = "no";
+      document.getElementById("dblFormBox").style.display = "block";
+      document.getElementById("dblInpNome").focus();
+    });
+  }
+
+  var btnDblChiudi = document.getElementById("btnDblChiudiForm");
+  if (btnDblChiudi) {
+    btnDblChiudi.addEventListener("click", function () {
+      document.getElementById("dblFormBox").style.display = "none";
+      dblEditingId = null;
+    });
+  }
+
+  var btnDblSalva = document.getElementById("btnDblSalvaRiga");
+  if (btnDblSalva) {
+    btnDblSalva.addEventListener("click", function () {
+      var nome = (document.getElementById("dblInpNome").value || "").trim();
+      if (!nome) { showMessage("Inserisci il nome e cognome dell'allievo."); return; }
+      var aaSel = document.getElementById("dblFiltroAA").value || "A.A 2026-2027";
+      var payload = {
+        annoAcc: aaSel,
+        nome: nome,
+        sede: document.getElementById("dblInpSede").value || "Misilmeri",
+        materie: (document.getElementById("dblInpMaterie").value || "").trim() || "Strumento",
+        giorno: document.getElementById("dblInpGiorno").value || "Lunedì",
+        inizio: (document.getElementById("dblInpInizio").value || "").trim(),
+        iscrizione: (document.getElementById("dblInpIscrizione").value || "").trim(),
+        mensile: parseFloat(document.getElementById("dblInpMensile").value) || 0,
+        prova: document.getElementById("dblInpProva").value === "si"
+      };
+      if (dblEditingId !== null) {
+        var idx = databaseLezioni.findIndex(function (x) { return Number(x.id) === Number(dblEditingId); });
+        if (idx !== -1) {
+          databaseLezioni[idx] = Object.assign({}, databaseLezioni[idx], payload);
+        }
+        showMessage("Scheda lezioni aggiornata per " + nome);
+      } else {
+        payload.id = Date.now();
+        payload.settimane = {};
+        databaseLezioni.push(payload);
+        showMessage("Allievo aggiunto al Database Lezioni: " + nome);
+      }
+      document.getElementById("dblFormBox").style.display = "none";
+      dblEditingId = null;
+      renderDatabaseLezioni();
+      programmaSyncAutomatico("salva_database_lezioni");
+    });
+  }
+
+  // Importa allievi dall'Elenco Associati del Gestionale senza duplicare chi c'è già
+  var btnDblSync = document.getElementById("btnDblSyncAssociati");
+  if (btnDblSync) {
+    btnDblSync.addEventListener("click", function () {
+      var aggiunti = 0;
+      (associati || []).forEach(function (a, idx) {
+        if (a.statoIscr === "Ritirato") return;
+        var nomeAllievo = (a.corsista || a.nome || "").trim();
+        if (!nomeAllievo || nomeAllievo === "Nuovo Associato") return;
+        var esiste = databaseLezioni.some(function (d) {
+          return d.nome.toLowerCase() === nomeAllievo.toLowerCase() && (d.annoAcc || "A.A 2026-2027") === (a.annoAcc || "A.A 2026-2027");
+        });
+        if (!esiste) {
+          databaseLezioni.push({
+            id: Date.now() + idx + 1,
+            annoAcc: a.annoAcc || "A.A 2026-2027",
+            nome: nomeAllievo,
+            sede: a.sede || "Misilmeri",
+            materie: dblDescrizioneCorsoDaTipo(a.tipo),
+            giorno: "Lunedì",
+            inizio: a.prima || "",
+            iscrizione: a.firma || "",
+            mensile: Number(a.quota || 120),
+            prova: Boolean(a.prova),
+            settimane: {}
+          });
+          aggiunti++;
+        }
+      });
+      renderDatabaseLezioni();
+      programmaSyncAutomatico("sync_associati_database_lezioni");
+      showMessage(aggiunti ? ("Importati " + aggiunti + " associati dall'anagrafica.") : "Tutti gli associati attivi sono già presenti nel Database Lezioni.");
+    });
+  }
+
+  // Carica i 49 allievi storici ripuliti dal file DATABASE 26-27.xlsx
+  var btnDblExcel = document.getElementById("btnDblCaricaExcelBase");
+  if (btnDblExcel) {
+    btnDblExcel.addEventListener("click", function () {
+      var aggiunti = 0;
+      DATABASE_LEZIONI_SEED.forEach(function (s, idx) {
+        var esiste = databaseLezioni.some(function (d) {
+          return d.nome.toLowerCase() === s.nome.toLowerCase() && (d.annoAcc || "A.A 2026-2027") === s.annoAcc;
+        });
+        if (!esiste) {
+          var copia = JSON.parse(JSON.stringify(s));
+          copia.id = Date.now() + idx + 100;
+          databaseLezioni.push(copia);
+          aggiunti++;
+        }
+      });
+      renderDatabaseLezioni();
+      programmaSyncAutomatico("carica_seed_database_lezioni");
+      showMessage(aggiunti ? ("Caricati " + aggiunti + " allievi dal file DATABASE 26-27.") : "I 49 allievi del file DATABASE 26-27 sono già presenti.");
+    });
+  }
+
+  // Esporta in Excel (.xlsx) pulito usando SheetJS già incluso nel gestionale
+  var btnDblExp = document.getElementById("btnDblExportExcel");
+  if (btnDblExp) {
+    btnDblExp.addEventListener("click", function () {
+      if (!window.XLSX) { showMessage("Libreria Excel non disponibile."); return; }
+      var aaSel = document.getElementById("dblFiltroAA").value || "A.A 2026-2027";
+      var weeks = dblGeneraSettimaneAnno(aaSel);
+      var rows = databaseLezioni.filter(function (r) { return (r.annoAcc || "A.A 2026-2027") === aaSel; }).map(function (r) {
+        var obj = {
+          "Allievo": r.nome,
+          "Sede": r.sede,
+          "Materie": r.materie,
+          "Giorno": r.giorno,
+          "Inizio": r.inizio,
+          "Iscrizione": r.iscrizione,
+          "Mensile (€)": Number(r.mensile || 0),
+          "Mese Prova": r.prova ? "Sì" : "No"
+        };
+        weeks.forEach(function (w) {
+          var st = (r.settimane && r.settimane[w.key]) || "";
+          var dt = dblDataLezioneNellaSettimana(w.mon, r.giorno);
+          obj[w.label] = st ? (st + " (" + dt + ")") : "";
+        });
+        return obj;
+      });
+      var wsOut = window.XLSX.utils.json_to_sheet(rows);
+      var wbOut = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wbOut, wsOut, "DATABASE LEZIONI");
+      window.XLSX.writeFile(wbOut, "DATABASE_LEZIONI_" + aaSel.replace(/[^a-zA-Z0-9]/g, "_") + ".xlsx");
+      showMessage("File Excel DATABASE LEZIONI esportato.");
+    });
+  }
+
+  // Pre-popola automaticamente con i 49 allievi del file DATABASE 26-27 se l'archivio è vuoto al primo avvio
+  if (!databaseLezioni.length) {
+    databaseLezioni = JSON.parse(JSON.stringify(DATABASE_LEZIONI_SEED));
+  }
+
   function renderTutto() {
     popolaSelectAnni();
     renderAssociati();
@@ -2339,6 +3565,7 @@ document.addEventListener("DOMContentLoaded", function () {
     caricaSchedaDocente(docenti.length ? selectedDocIdx : -1);
     renderCassa();
     renderDocumentiModulistica();
+    renderDatabaseLezioni();
   }
 
   caricaStatoLocale();
