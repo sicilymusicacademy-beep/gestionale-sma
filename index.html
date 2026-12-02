@@ -295,6 +295,20 @@
   #area-databaselezioni table.dbl-grid tbody tr.dbl-row-ritirato:hover td.dbl-sticky-col {
     background: #fecaca !important;
   }
+  #area-databaselezioni table.dbl-grid tbody tr.dbl-row-non-frequenta {
+    background: #fee2e2 !important;
+    color: #991b1b;
+  }
+  #area-databaselezioni table.dbl-grid tbody tr.dbl-row-non-frequenta:hover {
+    background: #fecaca !important;
+  }
+  #area-databaselezioni table.dbl-grid tbody tr.dbl-row-non-frequenta td.dbl-sticky-col {
+    background: #fee2e2 !important;
+    color: #991b1b;
+  }
+  #area-databaselezioni table.dbl-grid tbody tr.dbl-row-non-frequenta:hover td.dbl-sticky-col {
+    background: #fecaca !important;
+  }
   .dbl-rec-note {
     display: block;
     font-size: 9.5px;
@@ -3428,9 +3442,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!row.recuperi) row.recuperi = {};
       var tr = document.createElement("tr");
       if (row.ritirato) tr.className = "dbl-row-ritirato";
+      if (row.nonFrequenta) tr.classList.add("dbl-row-non-frequenta");
       var badgeProva = row.prova ? ' <span class="badge badge-warn" style="font-size:10px;">PROVA</span>' : '';
       var badgeRitirato = row.ritirato ? ' <span class="badge-scad" style="font-size:10px;">RITIRATO/SCAD</span>' : '';
-      var htmlRow = '<td class="dbl-sticky-col">' + row.nome + badgeProva + badgeRitirato + '</td>'
+      var badgeNonFreq = row.nonFrequenta ? ' <span class="badge-scad" style="font-size:10px;">NON FREQUENTA</span>' : '';
+      var htmlRow = '<td class="dbl-sticky-col">' + row.nome + badgeProva + badgeRitirato + badgeNonFreq + '</td>'
         + '<td>' + (row.sede || "-") + '</td>'
         + '<td>' + (row.materie || "-") + '</td>'
         + '<td><strong>' + (row.giorno || "-") + '</strong></td>'
@@ -3472,10 +3488,13 @@ document.addEventListener("DOMContentLoaded", function () {
         ? visibleWeeks.length
         : dblContaSettimanePrevisteMese(aaSel, ymEffettivo, row.giorno);
 
+      var btnRedTitle = row.nonFrequenta ? "Rimuovi evidenziazione rossa (torna frequentante)" : "Evidenzia riga in rosso (Non frequenta più)";
+      var btnRedStyle = row.nonFrequenta ? 'background:#991b1b; color:#fff; border-color:#7f1d1d;' : 'background:#fee2e2; color:#991b1b; border-color:#fca5a5;';
       htmlRow += '<td class="center"><strong>' + previste + '</strong></td>'
         + '<td class="center" style="color:var(--green); font-weight:800;">' + svolteRiga + '</td>'
         + '<td class="center" style="color:#b45309; font-weight:700;">' + assRecRiga + '</td>'
         + '<td class="center">'
+        + '<button type="button" class="btn btn-sm" style="' + btnRedStyle + '" data-dbl-toggle-red="' + row.id + '" title="' + btnRedTitle + '">' + (row.nonFrequenta ? 'Ripristina' : 'Non freq.') + '</button> '
         + '<button type="button" class="btn btn-outline btn-sm" data-dbl-edit="' + row.id + '">Mod.</button> '
         + '<button type="button" class="btn btn-red btn-sm" data-dbl-del="' + row.id + '" title="Segna come Ritirato/Scaduto (evidenzia in rosso e sposta nei Ritirati/Scaduti)">×</button>'
         + '</td>';
@@ -3576,6 +3595,20 @@ document.addEventListener("DOMContentLoaded", function () {
           if (next === "R") {
             apriModalRecupero(item, wk);
           }
+        }
+        return;
+      }
+      var toggleRedBtn = e.target.closest("[data-dbl-toggle-red]");
+      if (toggleRedBtn) {
+        var redId = Number(toggleRedBtn.getAttribute("data-dbl-toggle-red"));
+        var recRed = databaseLezioni.find(function (x) { return Number(x.id) === redId; });
+        if (recRed) {
+          recRed.nonFrequenta = !recRed.nonFrequenta;
+          renderDatabaseLezioni();
+          programmaSyncAutomatico("evidenzia_non_frequenta_database_lezioni");
+          showMessage(recRed.nonFrequenta
+            ? (recRed.nome + " evidenziato in rosso (Non frequenta più).")
+            : ("Evidenziazione rossa rimossa per " + recRed.nome + "."));
         }
         return;
       }
