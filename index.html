@@ -3604,14 +3604,14 @@ document.addEventListener("DOMContentLoaded", function () {
         var targetDbl = databaseLezioni.find(function (x) { return Number(x.id) === delId; });
         if (!targetDbl) return;
         if (targetDbl.ritirato) {
-          if (!window.confirm("L'allievo "" + targetDbl.nome + "" è già evidenziato in rosso come Ritirato/Scaduto. Vuoi rimuoverlo definitivamente dalla tabella lezioni?")) return;
+          if (!window.confirm("L'allievo \"" + targetDbl.nome + "\" è già evidenziato in rosso come Ritirato/Scaduto. Vuoi rimuoverlo definitivamente dalla tabella lezioni?")) return;
           databaseLezioni = databaseLezioni.filter(function (x) { return Number(x.id) !== delId; });
           renderDatabaseLezioni();
           programmaSyncAutomatico("elimina_riga_database_lezioni");
           showMessage("Riga rimossa definitivamente dal Database Lezioni.");
           return;
         }
-        if (!window.confirm("Segnare "" + targetDbl.nome + "" come Ritirato/Scaduto, evidenziarlo in rosso nel Database Lezioni e spostarlo nei Ritirati/Scaduti dell'Area Associati?")) return;
+        if (!window.confirm("Segnare \"" + targetDbl.nome + "\" come Ritirato/Scaduto, evidenziarlo in rosso nel Database Lezioni e spostarlo nei Ritirati/Scaduti dell'Area Associati?")) return;
         targetDbl.ritirato = true;
         spostaAssociatoInRitiratiDaLezioni(targetDbl);
         renderDatabaseLezioni();
