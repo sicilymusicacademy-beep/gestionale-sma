@@ -281,6 +281,48 @@
   #area-databaselezioni .dbl-pill {
     padding: 3px 9px; border-radius: 999px; font-weight: 700; border: 1px solid transparent;
   }
+  #area-databaselezioni table.dbl-grid tbody tr.dbl-row-ritirato {
+    background: #fee2e2 !important;
+    color: #991b1b;
+  }
+  #area-databaselezioni table.dbl-grid tbody tr.dbl-row-ritirato:hover {
+    background: #fecaca !important;
+  }
+  #area-databaselezioni table.dbl-grid tbody tr.dbl-row-ritirato td.dbl-sticky-col {
+    background: #fee2e2 !important;
+    color: #991b1b;
+  }
+  #area-databaselezioni table.dbl-grid tbody tr.dbl-row-ritirato:hover td.dbl-sticky-col {
+    background: #fecaca !important;
+  }
+  .dbl-rec-note {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #0369a1;
+    margin-top: 2px;
+    line-height: 1.1;
+  }
+  .dbl-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .dbl-modal-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--border);
+  }
 
 </style>
 </head>
@@ -422,6 +464,34 @@
         <thead id="dblThead"></thead>
         <tbody id="dblTbody"></tbody>
       </table>
+    </div>
+  </div>
+
+  <!-- Popup Recupero Lezione (Stato R) -->
+  <div id="dblRecuperoModal" class="dbl-modal-backdrop">
+    <div class="dbl-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px;">
+        <strong style="color:var(--navy); font-size:15px;" id="dblRecModalTitle">Dettagli Recupero Lezione (R)</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="btnDblRecChiudi">Chiudi</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:12px; color:var(--muted);" id="dblRecModalSub">Inserisci o modifica la data e l'orario del recupero per questa lezione.</p>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px;">
+        <div class="form-group">
+          <label>Data Recupero</label>
+          <input type="date" id="dblRecData" />
+        </div>
+        <div class="form-group">
+          <label>Orario Recupero</label>
+          <input type="time" id="dblRecOra" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnDblRecPassaF" title="Passa allo stato successivo (F)">Cambia stato → F</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDblRecAnnulla">Annulla</button>
+          <button type="button" class="btn btn-navy btn-sm" id="btnDblRecSalva">Salva Recupero</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1394,6 +1464,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (Array.isArray(remote.databaseLezioni)) databaseLezioni = remote.databaseLezioni;
         if (typeof remote.progGen === "number") progGen = remote.progGen;
         if (typeof remote.seqContratto === "number") seqContratto = remote.seqContratto;
+        (associati || []).forEach(function (a) {
+          if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") sincronizzaAssociatoConDatabaseLezioni(a);
+        });
         salvaStatoLocale();
         renderTutto();
       }
@@ -2085,6 +2158,10 @@ document.addEventListener("DOMContentLoaded", function () {
     } else {
       showMessage("Stato aggiornato su " + nuovoStato + " in " + aa);
     }
+    if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") {
+      sincronizzaAssociatoConDatabaseLezioni(a);
+      renderDatabaseLezioni();
+    }
     renderAssociati();
     programmaSyncAutomatico("cambio_stato_associato");
   });
@@ -2157,17 +2234,61 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   document.getElementById("searchAssoc").addEventListener("keyup", renderAssociati);
-  document.getElementById("inpAssociato").addEventListener("input", function () { if (associati[selectedAssocIdx]) associati[selectedAssocIdx].nome = this.value; document.getElementById("prevAssoc").textContent = this.value; renderAssociati(); programmaSyncAutomatico("modifica_associato"); });
-  document.getElementById("inpCorsista").addEventListener("input", function () { if (associati[selectedAssocIdx]) associati[selectedAssocIdx].corsista = this.value; document.getElementById("prevCors").textContent = this.value; programmaSyncAutomatico("modifica_corsista"); });
+  document.getElementById("inpAssociato").addEventListener("input", function () {
+    if (associati[selectedAssocIdx]) {
+      associati[selectedAssocIdx].nome = this.value;
+      if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") { sincronizzaAssociatoConDatabaseLezioni(associati[selectedAssocIdx]); renderDatabaseLezioni(); }
+    }
+    document.getElementById("prevAssoc").textContent = this.value;
+    renderAssociati();
+    programmaSyncAutomatico("modifica_associato");
+  });
+  document.getElementById("inpCorsista").addEventListener("input", function () {
+    if (associati[selectedAssocIdx]) {
+      associati[selectedAssocIdx].corsista = this.value;
+      if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") { sincronizzaAssociatoConDatabaseLezioni(associati[selectedAssocIdx]); renderDatabaseLezioni(); }
+    }
+    document.getElementById("prevCors").textContent = this.value;
+    programmaSyncAutomatico("modifica_corsista");
+  });
+  document.getElementById("inpSede").addEventListener("change", function () {
+    if (associati[selectedAssocIdx]) {
+      associati[selectedAssocIdx].sede = this.value;
+      if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") { sincronizzaAssociatoConDatabaseLezioni(associati[selectedAssocIdx]); renderDatabaseLezioni(); }
+    }
+    programmaSyncAutomatico("modifica_sede");
+  });
+  document.getElementById("inpDataFirma").addEventListener("input", function () {
+    if (associati[selectedAssocIdx]) {
+      associati[selectedAssocIdx].firma = this.value;
+      if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") { sincronizzaAssociatoConDatabaseLezioni(associati[selectedAssocIdx]); renderDatabaseLezioni(); }
+    }
+  });
+  document.getElementById("inpPrimaLezione").addEventListener("input", function () {
+    if (associati[selectedAssocIdx]) {
+      associati[selectedAssocIdx].prima = this.value;
+      if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") { sincronizzaAssociatoConDatabaseLezioni(associati[selectedAssocIdx]); renderDatabaseLezioni(); }
+    }
+  });
   document.getElementById("inpTelefono").addEventListener("input", function () { if (associati[selectedAssocIdx]) associati[selectedAssocIdx].tel = this.value; programmaSyncAutomatico("modifica_telefono"); });
   document.getElementById("inpTipoCorso").addEventListener("change", function () {
     var q = prezzoPerTipoCorso(this.value); document.getElementById("inpQuotaMensile").value = q.toFixed(2);
-    if (associati[selectedAssocIdx]) { associati[selectedAssocIdx].tipo = this.value; associati[selectedAssocIdx].quota = q; }
+    if (associati[selectedAssocIdx]) {
+      associati[selectedAssocIdx].tipo = this.value;
+      associati[selectedAssocIdx].quota = q;
+      if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") { sincronizzaAssociatoConDatabaseLezioni(associati[selectedAssocIdx]); renderDatabaseLezioni(); }
+    }
     document.getElementById("descCorsoPill").textContent = dettaglioPerTipoCorso(this.value);
     document.getElementById("prevDett").textContent = dettaglioPerTipoCorso(this.value);
     aggiornaTabellaQuote(); programmaSyncAutomatico("modifica_tipo_corso");
   });
-  document.getElementById("inpQuotaMensile").addEventListener("input", function () { if (associati[selectedAssocIdx]) associati[selectedAssocIdx].quota = parseFloat(this.value) || 0; aggiornaTabellaQuote(); programmaSyncAutomatico("modifica_quota"); });
+  document.getElementById("inpQuotaMensile").addEventListener("input", function () {
+    if (associati[selectedAssocIdx]) {
+      associati[selectedAssocIdx].quota = parseFloat(this.value) || 0;
+      if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") { sincronizzaAssociatoConDatabaseLezioni(associati[selectedAssocIdx]); renderDatabaseLezioni(); }
+    }
+    aggiornaTabellaQuote(); programmaSyncAutomatico("modifica_quota");
+  });
   document.getElementById("chkTrinity").addEventListener("change", function () { if (associati[selectedAssocIdx]) associati[selectedAssocIdx].trinity = this.checked; aggiornaTabellaQuote(); programmaSyncAutomatico("modifica_trinity"); });
 
   document.getElementById("btnNuovoAssoc").addEventListener("click", function () {
@@ -2183,8 +2304,12 @@ document.addEventListener("DOMContentLoaded", function () {
     };
     associati.push(nuovo); selectedAssocIdx = associati.length - 1;
     cartelleAperte[aaCorr] = true;
+    if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") {
+      sincronizzaAssociatoConDatabaseLezioni(nuovo);
+      renderDatabaseLezioni();
+    }
     renderAssociati(); caricaScheda(nuovo); document.getElementById("inpAssociato").focus();
-    programmaSyncAutomatico("nuovo_associato"); showMessage("Creato associato " + nextNum);
+    programmaSyncAutomatico("nuovo_associato"); showMessage("Creato associato " + nextNum + " (collegato al Database Lezioni)");
   });
 
   // Riepilogo Quote con Conferma / Annulla pagamento nella colonna Stato
@@ -2412,6 +2537,10 @@ document.addEventListener("DOMContentLoaded", function () {
           quoteStati: {}
         });
         nuoviContatti.splice(i, 1); selectedAssocIdx = associati.length - 1;
+        if (typeof sincronizzaAssociatoConDatabaseLezioni === "function") {
+          sincronizzaAssociatoConDatabaseLezioni(associati[selectedAssocIdx]);
+          renderDatabaseLezioni();
+        }
         renderNuoviContatti(); renderAssociati(); caricaScheda(associati[selectedAssocIdx]);
         attivaAreaPrincipale("associati"); programmaSyncAutomatico("iscrizione_contatto");
       });
@@ -3296,9 +3425,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     filtrati.forEach(function (row) {
       if (!row.settimane) row.settimane = {};
+      if (!row.recuperi) row.recuperi = {};
       var tr = document.createElement("tr");
+      if (row.ritirato) tr.className = "dbl-row-ritirato";
       var badgeProva = row.prova ? ' <span class="badge badge-warn" style="font-size:10px;">PROVA</span>' : '';
-      var htmlRow = '<td class="dbl-sticky-col">' + row.nome + badgeProva + '</td>'
+      var badgeRitirato = row.ritirato ? ' <span class="badge-scad" style="font-size:10px;">RITIRATO/SCAD</span>' : '';
+      var htmlRow = '<td class="dbl-sticky-col">' + row.nome + badgeProva + badgeRitirato + '</td>'
         + '<td>' + (row.sede || "-") + '</td>'
         + '<td>' + (row.materie || "-") + '</td>'
         + '<td><strong>' + (row.giorno || "-") + '</strong></td>'
@@ -3315,9 +3447,24 @@ document.addEventListener("DOMContentLoaded", function () {
         if (st === "A" || st === "R") { assRecRiga++; totAssRecMese++; }
         var dataGiorno = dblDataLezioneNellaSettimana(w.mon, row.giorno);
         var cls = st ? ("dbl-st-" + st) : "dbl-st-empty";
-        var txt = st ? (st + " · " + dataGiorno) : dataGiorno;
+        var recInfo = (st === "R" && row.recuperi && row.recuperi[w.key]) ? row.recuperi[w.key] : null;
+        var recLabel = "";
+        var titleAttr = "Clicca per cambiare stato (" + dataGiorno + ")";
+        if (st === "R") {
+          if (recInfo && (recInfo.data || recInfo.ora)) {
+            var dFmt = recInfo.data ? recInfo.data.split("-").reverse().slice(0, 2).join("/") : "";
+            var oFmt = recInfo.ora || "";
+            var dettRec = [dFmt, oFmt].filter(Boolean).join(" ");
+            recLabel = '<span class="dbl-rec-note">Rec: ' + dettRec + '</span>';
+            titleAttr = "Recuperata il " + (recInfo.data ? recInfo.data.split("-").reverse().join("/") : "") + (oFmt ? " alle " + oFmt : "") + " — Clicca per modificare o avanzare stato";
+          } else {
+            recLabel = '<span class="dbl-rec-note">+ Data/Ora</span>';
+            titleAttr = "Clicca per inserire data e orario del recupero";
+          }
+        }
+        var txt = st ? (st + " · " + dataGiorno + recLabel) : dataGiorno;
         htmlRow += '<td style="text-align:center; padding:4px;">'
-          + '<button type="button" class="dbl-cell-btn ' + cls + '" data-dbl-id="' + row.id + '" data-week-key="' + w.key + '" title="Clicca per cambiare stato (' + dataGiorno + ')">' + txt + '</button>'
+          + '<button type="button" class="dbl-cell-btn ' + cls + '" data-dbl-id="' + row.id + '" data-week-key="' + w.key + '" title="' + titleAttr + '">' + txt + '</button>'
           + '</td>';
       });
 
@@ -3330,7 +3477,7 @@ document.addEventListener("DOMContentLoaded", function () {
         + '<td class="center" style="color:#b45309; font-weight:700;">' + assRecRiga + '</td>'
         + '<td class="center">'
         + '<button type="button" class="btn btn-outline btn-sm" data-dbl-edit="' + row.id + '">Mod.</button> '
-        + '<button type="button" class="btn btn-red btn-sm" data-dbl-del="' + row.id + '">×</button>'
+        + '<button type="button" class="btn btn-red btn-sm" data-dbl-del="' + row.id + '" title="Segna come Ritirato/Scaduto (evidenzia in rosso e sposta nei Ritirati/Scaduti)">×</button>'
         + '</td>';
 
       tr.innerHTML = htmlRow;
@@ -3341,6 +3488,67 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("dblKpiSettimaneMese").textContent = ymEffettivo === "ALL" ? (visibleWeeks.length + " sett.") : (visibleWeeks.length + " sett. solari");
     document.getElementById("dblKpiSvolteMese").textContent = totSvolteMese;
     document.getElementById("dblKpiAssenzeMese").textContent = totAssRecMese;
+  }
+
+  // Gestione Popup Recupero (stato R)
+  var dblRecTarget = { id: null, weekKey: null };
+
+  function apriModalRecupero(item, weekKey) {
+    dblRecTarget = { id: item.id, weekKey: weekKey };
+    if (!item.recuperi) item.recuperi = {};
+    var esistente = item.recuperi[weekKey] || { data: "", ora: "" };
+    document.getElementById("dblRecModalTitle").textContent = "Recupero Lezione (R) — " + (item.nome || "Allievo");
+    document.getElementById("dblRecModalSub").textContent = "Settimana del " + weekKey.split("-").reverse().join("/") + ". Inserisci o modifica data e orario del recupero:";
+    document.getElementById("dblRecData").value = esistente.data || "";
+    document.getElementById("dblRecOra").value = esistente.ora || "";
+    document.getElementById("dblRecuperoModal").style.display = "flex";
+  }
+
+  function chiudiModalRecupero() {
+    document.getElementById("dblRecuperoModal").style.display = "none";
+    dblRecTarget = { id: null, weekKey: null };
+  }
+
+  var btnDblRecChiudi = document.getElementById("btnDblRecChiudi");
+  if (btnDblRecChiudi) btnDblRecChiudi.addEventListener("click", chiudiModalRecupero);
+  var btnDblRecAnnulla = document.getElementById("btnDblRecAnnulla");
+  if (btnDblRecAnnulla) btnDblRecAnnulla.addEventListener("click", chiudiModalRecupero);
+
+  var btnDblRecSalva = document.getElementById("btnDblRecSalva");
+  if (btnDblRecSalva) {
+    btnDblRecSalva.addEventListener("click", function () {
+      if (dblRecTarget.id === null || !dblRecTarget.weekKey) return;
+      var item = databaseLezioni.find(function (x) { return Number(x.id) === Number(dblRecTarget.id); });
+      if (item) {
+        if (!item.settimane) item.settimane = {};
+        if (!item.recuperi) item.recuperi = {};
+        item.settimane[dblRecTarget.weekKey] = "R";
+        item.recuperi[dblRecTarget.weekKey] = {
+          data: document.getElementById("dblRecData").value || "",
+          ora: document.getElementById("dblRecOra").value || ""
+        };
+        renderDatabaseLezioni();
+        programmaSyncAutomatico("salva_recupero_lezione");
+        showMessage("Data e orario recupero salvati.");
+      }
+      chiudiModalRecupero();
+    });
+  }
+
+  var btnDblRecPassaF = document.getElementById("btnDblRecPassaF");
+  if (btnDblRecPassaF) {
+    btnDblRecPassaF.addEventListener("click", function () {
+      if (dblRecTarget.id === null || !dblRecTarget.weekKey) return;
+      var item = databaseLezioni.find(function (x) { return Number(x.id) === Number(dblRecTarget.id); });
+      if (item) {
+        if (!item.settimane) item.settimane = {};
+        item.settimane[dblRecTarget.weekKey] = "F";
+        if (item.recuperi) delete item.recuperi[dblRecTarget.weekKey];
+        renderDatabaseLezioni();
+        programmaSyncAutomatico("aggiorna_settimana_lezione");
+      }
+      chiudiModalRecupero();
+    });
   }
 
   // Delegazione click su celle, modifica ed eliminazione in DATABASE LEZIONI
@@ -3354,11 +3562,20 @@ document.addEventListener("DOMContentLoaded", function () {
         var item = databaseLezioni.find(function (x) { return Number(x.id) === id; });
         if (item) {
           if (!item.settimane) item.settimane = {};
-          var next = dblProssimoStato(item.settimane[wk] || "");
+          var stAttuale = item.settimane[wk] || "";
+          // Se è già R, apri il popup per modificare data/orario (o cambiare stato)
+          if (stAttuale === "R") {
+            apriModalRecupero(item, wk);
+            return;
+          }
+          var next = dblProssimoStato(stAttuale);
           if (next) item.settimane[wk] = next;
           else delete item.settimane[wk];
           renderDatabaseLezioni();
           programmaSyncAutomatico("aggiorna_settimana_lezione");
+          if (next === "R") {
+            apriModalRecupero(item, wk);
+          }
         }
         return;
       }
@@ -3384,10 +3601,24 @@ document.addEventListener("DOMContentLoaded", function () {
       var delBtn = e.target.closest("[data-dbl-del]");
       if (delBtn) {
         var delId = Number(delBtn.getAttribute("data-dbl-del"));
-        databaseLezioni = databaseLezioni.filter(function (x) { return Number(x.id) !== delId; });
+        var targetDbl = databaseLezioni.find(function (x) { return Number(x.id) === delId; });
+        if (!targetDbl) return;
+        if (targetDbl.ritirato) {
+          if (!window.confirm("L'allievo "" + targetDbl.nome + "" è già evidenziato in rosso come Ritirato/Scaduto. Vuoi rimuoverlo definitivamente dalla tabella lezioni?")) return;
+          databaseLezioni = databaseLezioni.filter(function (x) { return Number(x.id) !== delId; });
+          renderDatabaseLezioni();
+          programmaSyncAutomatico("elimina_riga_database_lezioni");
+          showMessage("Riga rimossa definitivamente dal Database Lezioni.");
+          return;
+        }
+        if (!window.confirm("Segnare "" + targetDbl.nome + "" come Ritirato/Scaduto, evidenziarlo in rosso nel Database Lezioni e spostarlo nei Ritirati/Scaduti dell'Area Associati?")) return;
+        targetDbl.ritirato = true;
+        spostaAssociatoInRitiratiDaLezioni(targetDbl);
         renderDatabaseLezioni();
-        programmaSyncAutomatico("elimina_riga_database_lezioni");
-        showMessage("Allievo rimosso dal Database Lezioni.");
+        renderAssociati();
+        if (associati[selectedAssocIdx]) caricaScheda(associati[selectedAssocIdx]);
+        programmaSyncAutomatico("ritira_associato_da_database_lezioni");
+        showMessage(targetDbl.nome + " evidenziato in rosso e spostato nei Ritirati/Scaduti.");
       }
     });
   }
@@ -3453,6 +3684,39 @@ document.addEventListener("DOMContentLoaded", function () {
         payload.settimane = {};
         databaseLezioni.push(payload);
         showMessage("Allievo aggiunto al Database Lezioni: " + nome);
+      }
+      // Se inserito un nuovo allievo dal Database Lezioni, comunica anche con Area Associati se non presente
+      var esisteInAssoc = (associati || []).some(function (a) {
+        var n1 = String(a.nome || "").trim().toLowerCase();
+        var n2 = String(a.corsista || "").trim().toLowerCase();
+        return (n1 === nome.toLowerCase() || n2 === nome.toLowerCase()) && (a.annoAcc || aaSel) === aaSel;
+      });
+      if (!esisteInAssoc && nome !== "Nuovo Associato") {
+        var seqNew = seqContratto++;
+        var numNew = formattaNumeroAssociato(seqNew, aaSel);
+        associati.push({
+          id: Date.now() + 50,
+          seq: seqNew,
+          numIscr: numNew,
+          statoIscr: "Neo Iscritto",
+          annoAcc: aaSel,
+          nome: nome,
+          corsista: nome,
+          sede: payload.sede || "Misilmeri",
+          tel: "", tel2: "", email: "", cf: "",
+          scad: "",
+          tipo: "Strumentale",
+          quota: Number(payload.mensile || 120),
+          trinity: false,
+          firma: payload.iscrizione || "",
+          prima: payload.inizio || "",
+          prova: Boolean(payload.prova),
+          quoteStati: {},
+          contrattoNome: "Contratto_" + numNew + ".pdf",
+          contrattoUrl: "",
+          contrattoDriveUrl: ""
+        });
+        renderAssociati();
       }
       document.getElementById("dblFormBox").style.display = "none";
       dblEditingId = null;
@@ -3551,10 +3815,101 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Funzioni di comunicazione bidirezionale tra Area Associati e Database Lezioni
+  function sincronizzaAssociatoConDatabaseLezioni(a) {
+    if (!a) return;
+    var nomeAllievo = (a.corsista || a.nome || "").trim();
+    if (!nomeAllievo || nomeAllievo === "Nuovo Associato") return;
+    var aaTarget = a.annoAcc || "A.A 2026-2027";
+    var isRitirato = (a.statoIscr === "Non attivo/Scaduto" || a.statoIscr === "Ritirato");
+    var trovato = databaseLezioni.find(function (d) {
+      if (a.id && d.assocId && Number(d.assocId) === Number(a.id)) return true;
+      return String(d.nome || "").trim().toLowerCase() === nomeAllievo.toLowerCase() &&
+             (d.annoAcc || "A.A 2026-2027") === aaTarget;
+    });
+    if (trovato) {
+      trovato.assocId = a.id || trovato.assocId;
+      trovato.nome = nomeAllievo;
+      trovato.sede = a.sede || trovato.sede || "Misilmeri";
+      if (a.tipo) trovato.materie = dblDescrizioneCorsoDaTipo(a.tipo);
+      if (a.prima) trovato.inizio = a.prima;
+      if (a.firma) trovato.iscrizione = a.firma;
+      if (typeof a.quota === "number") trovato.mensile = Number(a.quota);
+      trovato.prova = Boolean(a.prova);
+      trovato.ritirato = isRitirato;
+    } else {
+      databaseLezioni.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        assocId: a.id || null,
+        annoAcc: aaTarget,
+        nome: nomeAllievo,
+        sede: a.sede || "Misilmeri",
+        materie: dblDescrizioneCorsoDaTipo(a.tipo),
+        giorno: "Lunedì",
+        inizio: a.prima || "",
+        iscrizione: a.firma || "",
+        mensile: Number(a.quota || 120),
+        prova: Boolean(a.prova),
+        ritirato: isRitirato,
+        settimane: {},
+        recuperi: {}
+      });
+    }
+  }
+
+  function spostaAssociatoInRitiratiDaLezioni(dblRow) {
+    if (!dblRow) return;
+    var nomeTarget = String(dblRow.nome || "").trim().toLowerCase();
+    var aaTarget = dblRow.annoAcc || anniAccademici[0] || "A.A 2026-2027";
+    var assocTrovato = (associati || []).find(function (a) {
+      if (dblRow.assocId && a.id && Number(a.id) === Number(dblRow.assocId)) return true;
+      var n1 = String(a.nome || "").trim().toLowerCase();
+      var n2 = String(a.corsista || "").trim().toLowerCase();
+      return (n1 === nomeTarget || (n2 && n2 === nomeTarget)) && (a.annoAcc || aaTarget) === aaTarget;
+    });
+    if (assocTrovato) {
+      assocTrovato.statoIscr = "Non attivo/Scaduto";
+      var aaAssoc = assocTrovato.annoAcc || aaTarget;
+      cartelleAperte[aaAssoc] = true;
+      sottocartelleRitiratiAperte[aaAssoc] = true;
+    } else {
+      var seq = seqContratto++;
+      var nextNum = formattaNumeroAssociato(seq, aaTarget);
+      associati.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        seq: seq,
+        numIscr: nextNum,
+        statoIscr: "Non attivo/Scaduto",
+        annoAcc: aaTarget,
+        nome: dblRow.nome || "Associato",
+        corsista: dblRow.nome || "",
+        sede: dblRow.sede || "Misilmeri",
+        tel: "", tel2: "", email: "", cf: "",
+        scad: "",
+        tipo: "Strumentale",
+        quota: Number(dblRow.mensile || 120),
+        trinity: false,
+        firma: dblRow.iscrizione || "",
+        prima: dblRow.inizio || "",
+        prova: Boolean(dblRow.prova),
+        quoteStati: {},
+        contrattoNome: "Contratto_" + nextNum + ".pdf",
+        contrattoUrl: "",
+        contrattoDriveUrl: ""
+      });
+      cartelleAperte[aaTarget] = true;
+      sottocartelleRitiratiAperte[aaTarget] = true;
+    }
+  }
+
   // Pre-popola automaticamente con i 49 allievi del file DATABASE 26-27 se l'archivio è vuoto al primo avvio
   if (!databaseLezioni.length) {
     databaseLezioni = JSON.parse(JSON.stringify(DATABASE_LEZIONI_SEED));
   }
+  // Allinea eventuali associati esistenti con il Database Lezioni
+  (associati || []).forEach(function (a) {
+    sincronizzaAssociatoConDatabaseLezioni(a);
+  });
 
   function renderTutto() {
     popolaSelectAnni();
